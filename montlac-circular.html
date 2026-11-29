@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montlac Circular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --medianoche:#3B3B5A; --cian:#03FFFF;
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#25253D; --ink-2:#45455F; --muted:#6A6B82;
+  --line:#DDE0E8; --line-soft:#EBEDF2; --brand:#3B3B5A; --brand-ink:#FFFFFF; --brand-soft:#E7E8F0;
+  --accent:#00A3A3; --accent-soft:#D9F7F7;
+  --ok:#1E7B34; --ok-soft:#E1F3E5; --warn:#9A6300; --warn-soft:#FDF0D5; --danger:#C2183F; --danger-soft:#FCE4EA;
+  --f-body:'Open Sans',Arial,sans-serif; --r:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C1C2E; --surface:#25253D; --ink:#F2F4F7; --ink-2:#CDD0DC; --muted:#9C9EB5;
+    --line:#3A3A58; --line-soft:#31314D; --brand:#C8CAF0; --brand-ink:#1C1C2E; --brand-soft:#33335A;
+    --accent:#03FFFF; --accent-soft:#123E45;
+    --ok:#7FD68E; --ok-soft:#1F3A22; --warn:#F2C36B; --warn-soft:#3D321A; --danger:#FF7D9A; --danger-soft:#3F1F2C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C1C2E; --surface:#25253D; --ink:#F2F4F7; --ink-2:#CDD0DC; --muted:#9C9EB5;
+  --line:#3A3A58; --line-soft:#31314D; --brand:#C8CAF0; --brand-ink:#1C1C2E; --brand-soft:#33335A;
+  --accent:#03FFFF; --accent-soft:#123E45;
+  --ok:#7FD68E; --ok-soft:#1F3A22; --warn:#F2C36B; --warn-soft:#3D321A; --danger:#FF7D9A; --danger-soft:#3F1F2C;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+header.top{background:#3B3B5A;color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logo .dot{width:28px;height:28px;border-radius:50%;border:3px solid #03FFFF;display:grid;place-items:center;font-size:12px}
+.logo small{display:block;font-weight:400;opacity:.75;font-size:11px;letter-spacing:0}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who label{display:inline;width:auto}
+.who select{width:auto;max-width:260px}
+.who select,.who button{background:#33335A;color:#fff;border:1px solid #55557a;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 12px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h2{font-size:20px;margin:4px 0 4px}
+h3{font-size:15px;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.kpi .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.kpi .s{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right}
+.tw{overflow-x:auto}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--brand-soft);color:var(--ink)}
+.btn.acc{background:var(--accent);color:#06232a}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--brand-soft);color:var(--ink-2)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--danger-soft);color:var(--danger)}
+.pill.acc{background:var(--accent-soft);color:var(--ink)}
+.lots{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.lot h3{display:flex;justify-content:space-between;gap:8px}
+.meta{color:var(--muted);font-size:12px}
+.band{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--danger-soft),var(--ok-soft) 45%,var(--ok-soft) 55%,var(--accent-soft));margin:14px 0 4px}
+.band i{position:absolute;top:-4px;width:3px;height:18px;background:var(--ink);border-radius:2px}
+.band b{position:absolute;top:-4px;width:2px;height:18px;background:var(--muted);left:50%}
+.bandlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.price{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters>*{width:auto;min-width:150px}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B3B5A;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;z-index:9;max-width:calc(100% - 32px)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(20,20,40,.55)}
+.strat h3{margin-top:18px}
+.strat li{margin-bottom:6px}
+.strat table td:first-child{font-weight:600}
+svg text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+.hidden{display:none}
+.cert{border:2px solid var(--accent);border-radius:12px;padding:16px}
+.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+@media (max-width:560px){.filters>*{min-width:0;flex:1 1 140px}.kpi .v{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span class="dot">∞</span><div>MONTLAC CIRCULAR<small>Bolsa de materiales aprovechables · oferta, demanda y subasta</small></div></div>
+  <div class="who">
+    <label for="usr" style="color:#cfd2ff;margin:0">Usuario</label>
+    <select id="usr"></select>
+    <button id="theme" title="Cambiar tema">◐</button>
+    <button id="reset" title="Restaurar datos de demostración">↺ Demo</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="mercado" class="on">Mercado</button>
+  <button data-t="publicar">Publicar lote</button>
+  <button data-t="demanda">Solicitudes de compra</button>
+  <button data-t="precios">Precios de referencia</button>
+  <button data-t="panel">Panel e impacto</button>
+  <button data-t="estrategia">Estrategia</button>
+</nav>
+<main>
+
+<!-- MERCADO -->
+<section id="v-mercado">
+  <h2>Lotes en oferta</h2>
+  <p class="lead">Cada lote se muestra frente a su <b>valor de referencia</b> para que proveedor y comprador negocien sobre la misma base.</p>
+  <div class="filters">
+    <select id="fMat"><option value="">Todos los materiales</option></select>
+    <select id="fCity"><option value="">Todas las ciudades</option></select>
+    <select id="fType"><option value="">Todas las modalidades</option><option value="inglesa">Subasta ascendente</option><option value="sellada">Sobre cerrado</option><option value="fijo">Precio fijo</option></select>
+    <select id="fState"><option value="abierto">Abiertos</option><option value="">Todos</option><option value="cerrado">Adjudicados / cerrados</option></select>
+  </div>
+  <div class="lots" id="lots"></div>
+</section>
+
+<!-- PUBLICAR -->
+<section id="v-publicar" class="hidden">
+  <h2>Publicar un lote</h2>
+  <p class="lead">El sistema sugiere el precio base a partir de la referencia del material, la calidad y el volumen.</p>
+  <div class="card">
+    <form id="pubForm" class="form">
+      <div><label>Material</label><select id="pMat" required></select></div>
+      <div><label>Calidad / clasificación</label><select id="pGrade"><option value="1">A · Limpio y clasificado</option><option value="0.9">B · Mezcla leve / impurezas &lt;5%</option><option value="0.75">C · Mixto o contaminado</option></select></div>
+      <div><label>Cantidad (kg)</label><input id="pQty" type="number" min="1" value="1000" required></div>
+      <div><label>Ciudad de recogida</label><select id="pCity"></select></div>
+      <div><label>Modalidad</label><select id="pType"><option value="inglesa">Subasta ascendente (inglesa)</option><option value="sellada">Sobre cerrado (sellada)</option><option value="fijo">Precio fijo / Compra ya</option></select></div>
+      <div><label>Precio base (COP/kg)</label><input id="pBase" type="number" min="1" required></div>
+      <div><label>Precio de reserva (COP/kg, opcional)</label><input id="pRes" type="number" min="0" placeholder="Oculto al comprador"></div>
+      <div><label>Cierra en (horas)</label><input id="pHrs" type="number" min="1" value="48"></div>
+      <div><label>Logística</label><select id="pLog"><option>Recoge el comprador</option><option>Entrega el proveedor</option><option>Operador Montlac</option></select></div>
+      <div style="grid-column:1/-1"><label>Descripción / condiciones</label><textarea id="pDesc" rows="2" placeholder="Presentación (pacas, granel, big bag), horario de cargue, documentos disponibles…"></textarea></div>
+      <div style="grid-column:1/-1" class="row">
+        <div class="card" style="flex:1;padding:10px 12px" id="pSug"></div>
+        <button class="btn" type="submit">Publicar lote</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- DEMANDA -->
+<section id="v-demanda" class="hidden">
+  <h2>Solicitudes de compra (demanda)</h2>
+  <p class="lead">Los compradores publican lo que necesitan y el sistema cruza cada solicitud con los lotes abiertos.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Nueva solicitud</h3>
+      <form id="rfqForm" class="form">
+        <div><label>Material</label><select id="rMat"></select></div>
+        <div><label>Cantidad mensual (kg)</label><input id="rQty" type="number" min="1" value="5000"></div>
+        <div><label>Precio objetivo (COP/kg)</label><input id="rPrice" type="number" min="1"></div>
+        <div><label>Ciudad</label><select id="rCity"></select></div>
+        <div style="grid-column:1/-1"><button class="btn" type="submit">Publicar solicitud</button></div>
+      </form>
+    </div>
+    <div class="card"><h3>Coincidencias automáticas</h3><div id="matches"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Solicitudes activas</h3><div class="tw" id="rfqs"></div></div>
+</section>
+
+<!-- PRECIOS -->
+<section id="v-precios" class="hidden">
+  <h2>Precios de referencia</h2>
+  <p class="lead">Referencia = índice internacional (USD/t) × TRM ÷ 1.000 × factor local. El factor local recoge fletes, márgenes de bodega y calidad típica del mercado colombiano.</p>
+  <div class="note">Los valores iniciales son <b>ilustrativos</b> y deben calibrarse con cotizaciones reales (LME, Fastmarkets, Argus, bodegas y siderúrgicas locales). Todo es editable y la referencia se recalcula al instante.</div>
+  <div class="card" style="margin-bottom:12px"><div class="row"><label style="margin:0">TRM (COP/USD)</label><input id="trm" type="number" style="max-width:140px"><span class="sp"></span><span class="meta">Además, la referencia se ajusta con el precio de cierre de las transacciones recientes (30% del peso).</span></div></div>
+  <div class="card tw"><table id="refTable"></table></div>
+  <div class="card" style="margin-top:12px"><div class="row"><h3 style="margin:0">Historial de precio de cierre vs. referencia</h3><span class="sp"></span><select id="histMat" style="width:auto"></select></div><div id="hist"></div></div>
+</section>
+
+<!-- PANEL -->
+<section id="v-panel" class="hidden">
+  <h2>Panel de mercado e impacto</h2>
+  <p class="lead">Volumen transado, valor generado y emisiones evitadas por material.</p>
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>Toneladas transadas por material</h3><div id="volChart"></div></div>
+    <div class="card"><h3>Reputación de participantes</h3><div class="tw" id="rep"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Transacciones adjudicadas y certificados</h3><div class="tw" id="deals"></div></div>
+</section>
+
+<!-- ESTRATEGIA -->
+<section id="v-estrategia" class="hidden strat">
+  <h2>Análisis y estrategia</h2>
+  <p class="lead">Propuesta de valor de referencia, mercado nacional e internacional, y hoja de ruta para mejorar la herramienta.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>1. Sobre la referencia (muraworld.com)</h3>
+      <p>El dominio <b>www.muraworld.com</b> no respondió durante el análisis y no se encontró información pública sobre "Mura". El actor colombiano más cercano es <b>MUTA</b> (mutaworld.com, desde 2014). MUTA gestiona aceite de cocina usado y reciclables, trabaja con recicladores de oficio formalizados y opera una plataforma de trazabilidad (<i>Smart Recycling Platform</i>). Las propuestas de valor típicas del segmento son:</p>
+      <ul>
+        <li><b>Para el generador:</b> recolección certificada, cumplimiento de la REP (Res. 1407/2018) y reportes ESG.</li>
+        <li><b>Para el reciclador:</b> formalización, ingresos estables e inclusión.</li>
+        <li><b>Para la industria:</b> materia prima secundaria trazable.</li>
+      </ul>
+      <p><b>Brecha que cubre Montlac Circular:</b> esos modelos son de <i>gestión y trazabilidad</i>, no de <i>formación de precio</i>. Aquí el valor se descubre en un mercado (subasta y referencia transparente) y no lo fija un intermediario.</p>
+    </div>
+    <div class="card">
+      <h3>2. Mercado nacional (Colombia)</h3>
+      <ul>
+        <li>Tasa nacional de aprovechamiento cercana al <b>17%</b> (Superservicios) y cerca del 12,4% de la oferta total de residuos según el DNP. Hay mucho espacio para crecer.</li>
+        <li>Consumo de chatarra ferrosa de <b>0,9 a 1 millón de t/año</b> (Camacero). Las siderúrgicas semiintegradas son los grandes compradores y fijan el precio.</li>
+        <li>El cobre y parte del aluminio se <b>exportan</b> porque la demanda interna es poca. El precio depende de la LME y de la TRM.</li>
+        <li>La REP de envases tiene metas que suben del 10% (2021) al 30% (2030), lo que genera demanda obligada de certificados de aprovechamiento.</li>
+        <li>Cadena fragmentada: reciclador de oficio → bodega → mayorista → industria, con 3 a 4 márgenes y poca información de precio en la base.</li>
+        <li>Riesgos: hurto de infraestructura (cables, tapas), informalidad, IVA y retención, y bodegas sin registro (RUCOM aplica en metales con origen minero).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Mercado internacional y referentes</h3>
+      <table>
+        <tr><td>Metycle (DE)</td><td>B2B de no ferrosos con financiación de capital semilla; gestiona calidad, logística y pago (marketplace gestionado).</td></tr>
+        <tr><td>MSA ScrapSite (EE. UU.)</td><td>Subasta abierta y sellada con identidad anónima del postor hasta el cierre.</td></tr>
+        <tr><td>ScrapBays (UK)</td><td>Marketplace de chatarreros con subastas para lotes grandes.</td></tr>
+        <tr><td>Buddy (NZ)</td><td>Marketplace abierto: comprador y vendedor se ven y repiten negocio directo.</td></tr>
+        <tr><td>Orbex</td><td>Metales reciclados con certificado de origen por transacción.</td></tr>
+        <tr><td>Scrapo</td><td>Red global de chatarra y plásticos con mensajería en tiempo real.</td></tr>
+        <tr><td>Rheaply (EE. UU.)</td><td>SaaS de intercambio de activos y materiales de construcción (reúso).</td></tr>
+      </table>
+      <p class="meta">Lección: los marketplaces que escalan <b>gestionan la confianza</b> (inspección, pago en custodia, logística). Una cartelera de anuncios sola no basta.</p>
+    </div>
+    <div class="card">
+      <h3>4. Recomendaciones de estrategia</h3>
+      <ol>
+        <li><b>Índice Montlac de precios:</b> publicar cada semana un índice COP/kg por material y ciudad, construido con las transacciones de la plataforma más LME/Fastmarkets. Se vuelve el "precio de pizarra" del sector y es la principal razón para entrar.</li>
+        <li><b>Pago en custodia (escrow) y báscula certificada:</b> liberar el pago contra el tiquete de báscula y las fotos del cargue. Esto resuelve la desconfianza, que es el mayor problema del sector.</li>
+        <li><b>Contratos recurrentes y a plazo:</b> además de la subasta puntual, ofrecer contratos mensuales indexados (índice ± spread). Es lo que piden las siderúrgicas y los grandes generadores.</li>
+        <li><b>Agregación de lotes pequeños:</b> combinar ofertas de recicladores o bodegas en un lote consolidado de 10 a 30 t para que interese a la industria. Así se incluye la base de la pirámide.</li>
+        <li><b>Certificados REP y huella de CO₂:</b> emitir un certificado verificable por transacción, válido para la REP (Res. 1407) y los reportes ESG, y cobrar por él.</li>
+        <li><b>KYC y antifraude de metales:</b> validar RUT y cámara de comercio, alertar sobre material con riesgo de hurto (cable de cobre, tapas, rieles) y llevar un registro de origen.</li>
+        <li><b>Financiación de facturas:</b> anticipar el pago al proveedor con aliados financieros, cobrando una tasa sobre el flujo de transacciones.</li>
+        <li><b>Exportación:</b> consolidar contenedores de cobre y aluminio con documentación lista (DEX, certificados) hacia EE. UU., Asia e India.</li>
+        <li><b>Modelo de ingresos:</b> comisión del 1,5% al 3% por adjudicación, suscripción PRO (alertas, índice histórico, API), certificados y logística.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>5. Hoja de ruta sugerida</h3>
+    <div class="tw"><table>
+      <tr><th>Fase</th><th>Plazo</th><th>Entregables</th><th>Métrica clave</th></tr>
+      <tr><td>MVP (esta herramienta)</td><td>0–3 meses</td><td>Lotes, subastas, solicitudes de compra, referencia, certificados, piloto en una ciudad con 20 proveedores y 5 compradores ancla</td><td>Toneladas por mes y % del cierre frente a la referencia</td></tr>
+      <tr><td>Confianza</td><td>3–6 meses</td><td>Backend y base de datos, KYC, escrow, integración de báscula, app móvil para el reciclador y WhatsApp</td><td>Tasa de disputas &lt;2%, recompra &gt;60%</td></tr>
+      <tr><td>Escala</td><td>6–12 meses</td><td>Índice público, contratos indexados, agregación de lotes, logística, certificados REP</td><td>GMV mensual y n.º de ciudades</td></tr>
+      <tr><td>Internacional</td><td>12–24 meses</td><td>Exportación consolidada, USD, compradores en EE. UU., Asia y región andina</td><td>Contenedores por mes</td></tr>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div><div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn alt" onclick="dlg.close()">Cerrar</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- Datos base ----------
+const CITIES=['Bogotá','Medellín','Cali','Barranquilla','Bucaramanga','Cartagena','Pereira'];
+// intl: USD/t índice de referencia ilustrativo; f: factor local; co2: t CO2e evitadas por t reciclada (aprox.)
+const MATS0=[
+ {id:'hms',  n:'Chatarra ferrosa (HMS)', g:'Metales ferrosos', intl:390,  f:0.62, co2:1.5},
+ {id:'acero',n:'Acero de proceso / viruta', g:'Metales ferrosos', intl:360, f:0.60, co2:1.5},
+ {id:'inox', n:'Acero inoxidable 304', g:'Metales ferrosos', intl:1450, f:0.72, co2:4.0},
+ {id:'alum', n:'Aluminio (perfil / mixto)', g:'No ferrosos', intl:2750, f:0.66, co2:9.0},
+ {id:'lata', n:'Aluminio lata UBC', g:'No ferrosos', intl:2300, f:0.62, co2:9.0},
+ {id:'cobre',n:'Cobre #1 / alambre', g:'No ferrosos', intl:13080, f:0.78, co2:3.5},
+ {id:'bronce',n:'Bronce / latón', g:'No ferrosos', intl:7600, f:0.70, co2:3.0},
+ {id:'carton',n:'Cartón corrugado (OCC)', g:'Papel y cartón', intl:150, f:0.85, co2:0.9},
+ {id:'archivo',n:'Papel archivo blanco', g:'Papel y cartón', intl:320, f:0.90, co2:1.0},
+ {id:'pet', n:'PET transparente', g:'Plásticos', intl:560, f:0.70, co2:1.5},
+ {id:'pead',n:'PEAD (soplado)', g:'Plásticos', intl:620, f:0.65, co2:1.4},
+ {id:'vidrio',n:'Vidrio (casco)', g:'Vidrio', intl:70, f:0.80, co2:0.3},
+];
+const USERS0=[
+ {id:'u1',n:'Bodega El Progreso',r:'proveedor',c:'Bogotá'},
+ {id:'u2',n:'Asoc. Recicladores Unidos',r:'proveedor',c:'Medellín'},
+ {id:'u3',n:'Metalmecánica Andina',r:'proveedor',c:'Cali'},
+ {id:'u4',n:'Siderúrgica del Norte',r:'comprador',c:'Barranquilla'},
+ {id:'u5',n:'Fundiciones Valle',r:'comprador',c:'Cali'},
+ {id:'u6',n:'Papeles Sabana',r:'comprador',c:'Bogotá'},
+ {id:'u7',n:'Montlac Admin',r:'admin',c:'Bogotá'},
+];
+const H=3600e3;
+function demo(){
+  const now=Date.now();
+  const s={trm:3950,mats:JSON.parse(JSON.stringify(MATS0)),users:USERS0,me:'u4',lots:[],rfqs:[],deals:[],seq:100,ratings:{}};
+  const L=(mat,qty,city,type,baseF,hrs,seller,bids,grade=1,res=null)=>{
+    const ref=refRaw(s,mat);
+    const base=Math.round(ref*baseF*grade);
+    s.lots.push({id:'L'+(++s.seq),mat,qty,city,type,base,res:res?Math.round(ref*res):null,grade,
+      ends:now+hrs*H,seller,log:'Recoge el comprador',desc:'',state:'abierto',created:now-6*H,
+      bids:bids.map(([u,f,h])=>({u,p:Math.round(base*f),t:now-h*H}))});
+  };
+  L('cobre',800,'Medellín','inglesa',0.95,20,'u2',[['u5',1.0,5],['u4',1.02,3],['u5',1.04,1]]);
+  L('hms',32000,'Barranquilla','inglesa',0.92,40,'u1',[['u4',1.0,8]]);
+  L('alum',2500,'Cali','sellada',0.9,30,'u3',[['u5',1.05,6],['u4',1.08,2]],1,0.95);
+  L('carton',12000,'Bogotá','fijo',1.0,72,'u1',[]);
+  L('archivo',4000,'Bogotá','inglesa',0.9,10,'u2',[['u6',0.95,2]],0.9);
+  L('inox',1500,'Cali','inglesa',0.93,55,'u3',[]);
+  L('pet',6000,'Medellín','sellada',0.92,26,'u2',[['u6',1.0,4]]);
+  L('lata',3000,'Bogotá','inglesa',0.95,0.4,'u1',[['u5',1.0,6],['u4',1.03,1]]);
+  // historial de transacciones cerradas
+  const hist=[['cobre',[1.02,0.98,1.05,1.01,0.97,1.03]],['hms',[0.96,1.0,0.98,1.02,0.99,1.01]],['alum',[1.0,1.04,0.97,1.02,1.06,1.0]],['carton',[0.95,1.0,1.05,0.98,1.02,1.03]],['archivo',[1.0,0.97,1.01,1.04]],['pet',[0.94,0.99,1.03,1.0]]];
+  const buyers={cobre:'u5',hms:'u4',alum:'u5',carton:'u6',archivo:'u6',pet:'u6'};
+  const sellers=['u1','u2','u3'];
+  hist.forEach(([m,fs])=>fs.forEach((f,i)=>{
+    const ref=refRaw(s,m);const qty={cobre:600,hms:28000,alum:2000,carton:9000,archivo:3500,pet:5000}[m];
+    s.deals.push({id:'T'+(++s.seq),lot:'H',mat:m,qty:Math.round(qty*(0.8+0.4*((i*37)%10)/10)),price:Math.round(ref*f),ref:Math.round(ref),
+      seller:sellers[i%3],buyer:buyers[m],city:CITIES[i%CITIES.length],t:now-(fs.length-i)*7*24*H,type:i%2?'inglesa':'sellada',hash:fakeHash(m+i)});
+  }));
+  s.rfqs.push({id:'R'+(++s.seq),mat:'hms',qty:200000,price:Math.round(refRaw(s,'hms')*1.0),city:'Barranquilla',buyer:'u4',t:now-30*H});
+  s.rfqs.push({id:'R'+(++s.seq),mat:'carton',qty:40000,price:Math.round(refRaw(s,'carton')*1.02),city:'Bogotá',buyer:'u6',t:now-10*H});
+  s.rfqs.push({id:'R'+(++s.seq),mat:'alum',qty:8000,price:Math.round(refRaw(s,'alum')*0.98),city:'Cali',buyer:'u5',t:now-5*H});
+  s.ratings={u1:[5,4,5,5],u2:[5,5,4],u3:[4,4,5],u4:[5,5,4,5],u5:[4,5,5],u6:[5,4]};
+  return s;
+}
+function fakeHash(x){let h=2166136261;const out=[];for(let k=0;k<4;k++){for(const c of x+k+'mc'){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}out.push(h.toString(16).padStart(8,'0'))}return out.join('')}
+async function sha(x){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return fakeHash(x)}}
+
+// ---------- Estado ----------
+const KEY='montlac-circular-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.mats) S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ---------- Utilidades ----------
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('es-CO');
+const cop=n=>'$'+fmt(n);
+const mat=id=>S.mats.find(m=>m.id===id);
+const user=id=>S.users.find(u=>u.id===id)||{n:'—'};
+const me=()=>user(S.me);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function refRaw(s,id){const m=s.mats.find(x=>x.id===id);return m.intl*s.trm/1000*m.f}
+// referencia mixta: 70% índice + 30% promedio de cierres recientes (últimos 5)
+function ref(id){
+  const base=refRaw(S,id);
+  const d=S.deals.filter(x=>x.mat===id).sort((a,b)=>b.t-a.t).slice(0,5);
+  if(!d.length) return base;
+  const avg=d.reduce((a,x)=>a+x.price/x.ref,0)/d.length;
+  return base*(0.7+0.3*avg);
+}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
+function left(ms){if(ms<=0)return 'Cerrado';const h=Math.floor(ms/H),m=Math.floor(ms%H/60000);return h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h+'h '+m+'m'}
+const TYPE={inglesa:'Subasta ascendente',sellada:'Sobre cerrado',fijo:'Precio fijo'};
+function best(l){return l.bids.length?Math.max(...l.bids.map(b=>b.p)):null}
+function stars(u){const r=S.ratings[u]||[];return r.length?(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1)+'★ ('+r.length+')':'Nuevo'}
+
+// ---------- Cierre de subastas ----------
+async function settle(){
+  let ch=false;
+  for(const l of S.lots){
+    if(l.state!=='abierto'||Date.now()<l.ends) continue;
+    const b=best(l);
+    if(b && (!l.res || b>=l.res)){
+      const w=l.bids.filter(x=>x.p===b).sort((a,c)=>a.t-c.t)[0];
+      await award(l,w.u,b);
+    } else { l.state='desierto'; }
+    ch=true;
+  }
+  if(ch){save();render()}
+}
+async function award(l,buyer,price){
+  l.state='cerrado';l.winner=buyer;l.final=price;
+  const r=Math.round(ref(l.mat));
+  const d={id:'T'+(++S.seq),lot:l.id,mat:l.mat,qty:l.qty,price,ref:r,seller:l.seller,buyer,city:l.city,t:Date.now(),type:l.type};
+  d.hash=await sha(JSON.stringify(d));
+  S.deals.push(d);
+}
+
+// ---------- Render ----------
+function fillSelects(){
+  const mo=S.mats.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('');
+  $('fMat').innerHTML='<option value="">Todos los materiales</option>'+mo;
+  ['pMat','rMat','histMat'].forEach(i=>{const v=$(i).value;$(i).innerHTML=mo;if(v)$(i).value=v});
+  const co=CITIES.map(c=>`<option>${c}</option>`).join('');
+  $('fCity').innerHTML='<option value="">Todas las ciudades</option>'+co;
+  $('pCity').innerHTML=co;$('rCity').innerHTML=co;
+  $('usr').innerHTML=S.users.map(u=>`<option value="${u.id}">${esc(u.n)} · ${u.r}</option>`).join('');
+  $('usr').value=S.me;
+}
+function renderLots(){
+  const fm=$('fMat').value,fc=$('fCity').value,ft=$('fType').value,fs=$('fState').value;
+  const role=me().r;
+  const L=S.lots.filter(l=>(!fm||l.mat===fm)&&(!fc||l.city===fc)&&(!ft||l.type===ft)&&(!fs||(fs==='abierto'?l.state==='abierto':l.state!=='abierto')))
+    .sort((a,b)=>(a.state!=='abierto')-(b.state!=='abierto')||a.ends-b.ends);
+  if(!L.length){$('lots').innerHTML='<div class="card meta">No hay lotes con estos filtros.</div>';return}
+  $('lots').innerHTML=L.map(l=>{
+    const m=mat(l.mat),r=ref(l.mat),b=best(l);
+    const shown=l.type==='sellada'&&l.state==='abierto'?null:(l.final||b);
+    const cur=l.type==='fijo'?l.base:(shown||l.base);
+    const pct=(cur/r-1)*100;
+    const pos=Math.max(0,Math.min(100,50+pct*2.5));
+    const mine=l.seller===S.me;
+    const open=l.state==='abierto';
+    const st=open?`<span class="pill ${l.ends-Date.now()<6*H?'warn':'acc'}">⏱ ${left(l.ends-Date.now())}</span>`:
+      l.state==='cerrado'?`<span class="pill ok">Adjudicado</span>`:`<span class="pill bad">Desierto</span>`;
+    let act='';
+    if(open&&role==='comprador') act=l.type==='fijo'?`<button class="btn acc sm" onclick="buyNow('${l.id}')">Comprar ya</button>`:`<button class="btn sm" onclick="bidDlg('${l.id}')">${l.type==='sellada'?'Enviar oferta sellada':'Pujar'}</button>`;
+    if(open&&(mine||role==='admin')) act+=` <button class="btn alt sm" onclick="closeNow('${l.id}')">Cerrar ahora</button>`;
+    if(l.state==='cerrado') act+=` <button class="btn alt sm" onclick="certDlg('${l.id}')">Certificado</button>`;
+    const myBid=l.bids.filter(x=>x.u===S.me).map(x=>x.p);
+    return `<div class="card lot">
+      <h3><span>${esc(m.n)}</span>${st}</h3>
+      <div class="meta">${l.id} · ${esc(m.g)} · ${l.city} · ${fmt(l.qty)} kg · calidad ${l.grade==1?'A':l.grade>=0.9?'B':'C'}</div>
+      <div class="meta">Proveedor: <b>${esc(user(l.seller).n)}</b> ${stars(l.seller)} · ${esc(l.log)}</div>
+      <div class="row" style="margin-top:10px">
+        <div><div class="meta">${l.type==='fijo'?'Precio':l.state==='cerrado'?'Cierre':shown?'Mejor oferta':l.type==='sellada'?'Base (ofertas ocultas)':'Precio base'}</div><div class="price">${cop(cur)}<span class="meta">/kg</span></div></div>
+        <span class="sp"></span>
+        <div style="text-align:right"><div class="meta">Referencia</div><div style="font-weight:700">${cop(r)}/kg</div></div>
+      </div>
+      <div class="band" title="Posición frente a la referencia"><b></b><i style="left:calc(${pos}% - 1px)"></i></div>
+      <div class="bandlbl"><span>−20%</span><span>${pct>=0?'+':''}${pct.toFixed(1)}% vs ref.</span><span>+20%</span></div>
+      <div class="row meta" style="margin-top:8px"><span class="pill">${TYPE[l.type]}</span><span>${l.bids.length} oferta(s)</span>${l.res?'<span class="pill">Con reserva</span>':''}<span class="sp"></span><b>${cop(cur*l.qty)}</b></div>
+      ${myBid.length?`<div class="meta" style="margin-top:6px">Su última oferta: ${cop(Math.max(...myBid))}/kg</div>`:''}
+      ${l.desc?`<div class="meta" style="margin-top:6px">${esc(l.desc)}</div>`:''}
+      <div class="row" style="margin-top:10px">${act}</div>
+    </div>`}).join('');
+}
+function suggest(){
+  const m=$('pMat').value; if(!m) return;
+  const r=ref(m),g=+$('pGrade').value,q=+$('pQty').value||0;
+  const vol=q>=20000?1.03:q>=5000?1.01:q<500?0.95:1;
+  const sug=Math.round(r*g*vol*0.95);
+  $('pSug').innerHTML=`<div class="meta">Referencia ${cop(r)}/kg × calidad ${g} × volumen ${vol} × 0,95 (base de arranque)</div><b>Precio base sugerido: ${cop(sug)}/kg</b> · valor estimado del lote ${cop(sug*q)}`;
+  if(!$('pBase')._touched) $('pBase').value=sug;
+}
+function renderRfq(){
+  $('rPrice').placeholder='Ref: '+fmt(ref($('rMat').value||'hms'));
+  $('rfqs').innerHTML=`<table><tr><th>ID</th><th>Comprador</th><th>Material</th><th class="n">kg/mes</th><th class="n">Objetivo</th><th class="n">vs ref.</th><th>Ciudad</th><th></th></tr>`+
+  S.rfqs.map(q=>{const r=ref(q.mat),p=(q.price/r-1)*100;return `<tr><td>${q.id}</td><td>${esc(user(q.buyer).n)}</td><td>${esc(mat(q.mat).n)}</td><td class="n">${fmt(q.qty)}</td><td class="n">${cop(q.price)}</td><td class="n"><span class="pill ${p>=0?'ok':'warn'}">${p>=0?'+':''}${p.toFixed(1)}%</span></td><td>${q.city}</td><td>${me().r==='proveedor'?`<button class="btn sm" onclick="offerRfq('${q.id}')">Ofertar lote</button>`:''}${q.buyer===S.me?`<button class="btn alt sm" onclick="delRfq('${q.id}')">Retirar</button>`:''}</td></tr>`}).join('')+'</table>';
+  // coincidencias
+  const out=[];
+  S.rfqs.forEach(q=>S.lots.filter(l=>l.state==='abierto'&&l.mat===q.mat).forEach(l=>{
+    const cur=l.type==='fijo'?l.base:(l.type==='sellada'?l.base:(best(l)||l.base));
+    const score=(cur<=q.price?50:Math.max(0,50-(cur/q.price-1)*250))+(l.city===q.city?30:10)+Math.min(20,l.qty/q.qty*20);
+    out.push({q,l,cur,score});
+  }));
+  out.sort((a,b)=>b.score-a.score);
+  $('matches').innerHTML=out.length?`<table><tr><th>Solicitud</th><th>Lote</th><th class="n">Precio actual</th><th class="n">Afinidad</th></tr>`+
+    out.slice(0,8).map(o=>`<tr><td>${o.q.id} · ${esc(user(o.q.buyer).n)}<div class="meta">${esc(mat(o.q.mat).n)} · obj. ${cop(o.q.price)}</div></td><td>${o.l.id}<div class="meta">${o.l.city} · ${fmt(o.l.qty)} kg</div></td><td class="n">${cop(o.cur)}</td><td class="n"><span class="pill ${o.score>=70?'ok':o.score>=45?'warn':''}">${Math.round(o.score)}</span></td></tr>`).join('')+'</table>'
+    :'<div class="meta">Sin coincidencias con los lotes abiertos.</div>';
+}
+function renderRef(){
+  $('trm').value=S.trm;
+  $('refTable').innerHTML=`<tr><th>Material</th><th>Grupo</th><th class="n">Índice USD/t</th><th class="n">Factor local</th><th class="n">Índice COP/kg</th><th class="n">Referencia Montlac</th><th class="n">CO₂e evitado t/t</th></tr>`+
+   S.mats.map(m=>`<tr><td>${esc(m.n)}</td><td class="meta">${esc(m.g)}</td>
+   <td class="n"><input type="number" value="${m.intl}" data-m="${m.id}" data-k="intl" style="width:100px;text-align:right"></td>
+   <td class="n"><input type="number" step="0.01" value="${m.f}" data-m="${m.id}" data-k="f" style="width:80px;text-align:right"></td>
+   <td class="n">${cop(refRaw(S,m.id))}</td><td class="n"><b>${cop(ref(m.id))}</b></td><td class="n">${m.co2}</td></tr>`).join('');
+  renderHist();
+}
+function renderHist(){
+  const id=$('histMat').value||'cobre';
+  const d=S.deals.filter(x=>x.mat===id).sort((a,b)=>a.t-b.t);
+  if(d.length<2){$('hist').innerHTML='<div class="meta">Se necesitan al menos 2 transacciones para graficar.</div>';return}
+  const W=640,Hh=200,p=36;
+  const vals=d.flatMap(x=>[x.price,x.ref]);const mn=Math.min(...vals)*0.97,mx=Math.max(...vals)*1.03;
+  const X=i=>p+i*(W-2*p)/(d.length-1),Y=v=>Hh-24-(v-mn)/(mx-mn)*(Hh-40);
+  const line=k=>d.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' ');
+  $('hist').innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Precio de cierre vs referencia">
+   <line x1="${p}" x2="${W-p}" y1="${Hh-24}" y2="${Hh-24}" stroke="var(--line)"/>
+   <text x="${p}" y="12">${cop(mx)}</text><text x="${p}" y="${Hh-28}">${cop(mn)}</text>
+   <path d="${line('ref')}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="2"/>
+   <path d="${line('price')}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+   ${d.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.price)}" r="4" fill="var(--accent)"><title>${new Date(x.t).toLocaleDateString('es-CO')}: ${cop(x.price)} (ref ${cop(x.ref)})</title></circle>`).join('')}
+   ${d.map((x,i)=>`<text x="${X(i)}" y="${Hh-6}" text-anchor="middle">${new Date(x.t).toLocaleDateString('es-CO',{day:'2-digit',month:'short'})}</text>`).join('')}
+  </svg><div class="row meta"><span style="color:var(--accent)">━ Precio de cierre</span><span>┅ Referencia en la fecha</span></div>`;
+}
+function renderPanel(){
+  const D=S.deals;
+  const kg=D.reduce((a,d)=>a+d.qty,0),gmv=D.reduce((a,d)=>a+d.qty*d.price,0);
+  const co2=D.reduce((a,d)=>a+d.qty/1000*mat(d.mat).co2,0);
+  const prem=D.length?D.reduce((a,d)=>a+(d.price/d.ref-1),0)/D.length*100:0;
+  const open=S.lots.filter(l=>l.state==='abierto');
+  $('kpis').innerHTML=[
+    ['Toneladas transadas',fmt(kg/1000)+' t',D.length+' transacciones'],
+    ['Valor transado (GMV)',cop(gmv/1e6)+' M','COP'],
+    ['Cierre vs referencia',(prem>=0?'+':'')+prem.toFixed(1)+'%','promedio por transacción'],
+    ['CO₂e evitado (aprox.)',fmt(co2)+' t','factores por material'],
+    ['Lotes abiertos',open.length,fmt(open.reduce((a,l)=>a+l.qty,0)/1000)+' t en oferta'],
+    ['Comisión potencial (2%)',cop(gmv*0.02/1e6)+' M','modelo de ingresos'],
+  ].map(([l,v,s])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const by={};D.forEach(d=>by[d.mat]=(by[d.mat]||0)+d.qty/1000);
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
+  $('volChart').innerHTML=rows.map(([m,t])=>`<div style="margin-bottom:8px"><div class="row meta"><span>${esc(mat(m).n)}</span><span class="sp"></span><b style="color:var(--ink)">${t.toFixed(1)} t</b></div><div style="height:10px;background:var(--line-soft);border-radius:5px"><div style="height:10px;border-radius:5px;background:var(--accent);width:${t/mx*100}%"></div></div></div>`).join('')||'<div class="meta">Sin datos.</div>';
+  $('rep').innerHTML='<table><tr><th>Participante</th><th>Rol</th><th>Calificación</th><th class="n">Transacciones</th></tr>'+S.users.filter(u=>u.r!=='admin').map(u=>`<tr><td>${esc(u.n)}</td><td>${u.r}</td><td>${stars(u.id)}</td><td class="n">${D.filter(d=>d.seller===u.id||d.buyer===u.id).length}</td></tr>`).join('')+'</table>';
+  $('deals').innerHTML='<table><tr><th>ID</th><th>Fecha</th><th>Material</th><th class="n">kg</th><th class="n">Precio</th><th class="n">vs ref.</th><th>Proveedor → Comprador</th><th>Hash</th></tr>'+
+   [...D].sort((a,b)=>b.t-a.t).slice(0,25).map(d=>{const p=(d.price/d.ref-1)*100;return `<tr><td>${d.id}</td><td>${new Date(d.t).toLocaleDateString('es-CO')}</td><td>${esc(mat(d.mat).n)}</td><td class="n">${fmt(d.qty)}</td><td class="n">${cop(d.price)}</td><td class="n"><span class="pill ${p>=0?'ok':'warn'}">${p>=0?'+':''}${p.toFixed(1)}%</span></td><td>${esc(user(d.seller).n)} → ${esc(user(d.buyer).n)}</td><td class="mono">${d.hash.slice(0,12)}…</td></tr>`}).join('')+'</table>';
+}
+function render(){renderLots();suggest();renderRfq();renderRef();renderPanel();
+  const r=me().r;document.querySelector('[data-t=publicar]').style.display=r==='comprador'?'none':'';}
+
+// ---------- Acciones ----------
+window.bidDlg=id=>{
+  const l=S.lots.find(x=>x.id===id),r=ref(l.mat),b=best(l);
+  const inc=Math.max(1,Math.round(l.base*0.01));
+  const min=l.type==='inglesa'?(b?b+inc:l.base):l.base;
+  $('dlgBody').innerHTML=`<h3>${l.type==='sellada'?'Oferta en sobre cerrado':'Pujar'} · ${l.id}</h3>
+  <p class="meta">${esc(mat(l.mat).n)} · ${fmt(l.qty)} kg · ${l.city}<br>Referencia ${cop(r)}/kg · ${l.type==='inglesa'?'mínimo '+cop(min)+' (incremento '+cop(inc)+')':'base '+cop(l.base)+'. Las demás ofertas no se ven hasta el cierre.'}</p>
+  <label>Su oferta (COP/kg)</label><input id="bidV" type="number" value="${min}" min="${min}">
+  <div class="meta" id="bidInfo" style="margin-top:6px"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="bidGo">Confirmar oferta</button></div>`;
+  const info=()=>{const v=+$('bidV').value;$('bidInfo').textContent=`Total del lote ${cop(v*l.qty)} · ${((v/r-1)*100).toFixed(1)}% frente a la referencia`};
+  $('bidV').oninput=info;info();
+  $('bidGo').onclick=()=>{
+    const v=+$('bidV').value;
+    if(v<min){toast('La oferta debe ser al menos '+cop(min));return}
+    l.bids.push({u:S.me,p:v,t:Date.now()});
+    // anti-sniping: si faltan <10 min, extender 10 min
+    if(l.type==='inglesa'&&l.ends-Date.now()<10*60e3){l.ends=Date.now()+10*60e3;toast('Puja en los últimos minutos: cierre extendido 10 min')}else toast('Oferta registrada');
+    save();dlg.close();render();
+  };
+  dlg.showModal();
+};
+window.buyNow=async id=>{const l=S.lots.find(x=>x.id===id);if(!confirm(`¿Comprar ${fmt(l.qty)} kg a ${cop(l.base)}/kg (${cop(l.base*l.qty)})?`))return;
+  l.bids.push({u:S.me,p:l.base,t:Date.now()});await award(l,S.me,l.base);save();render();toast('Compra adjudicada. Certificado emitido.')};
+window.closeNow=async id=>{const l=S.lots.find(x=>x.id===id);l.ends=Date.now()-1;await settle();render();toast(l.state==='cerrado'?'Lote adjudicado a '+user(l.winner).n:'Lote cerrado sin adjudicar (reserva no alcanzada o sin ofertas)')};
+window.certDlg=id=>{
+  const l=S.lots.find(x=>x.id===id),d=S.deals.find(x=>x.lot===id),m=mat(l.mat);
+  $('dlgBody').innerHTML=`<div class="cert"><div class="meta">MONTLAC CIRCULAR · CERTIFICADO DE TRANSACCIÓN Y APROVECHAMIENTO</div>
+  <h3 style="margin-top:6px">${d.id} · ${esc(m.n)}</h3>
+  <table><tr><td>Proveedor</td><td>${esc(user(d.seller).n)}</td></tr><tr><td>Comprador</td><td>${esc(user(d.buyer).n)}</td></tr>
+  <tr><td>Cantidad</td><td>${fmt(d.qty)} kg</td></tr><tr><td>Precio</td><td>${cop(d.price)}/kg · total ${cop(d.price*d.qty)}</td></tr>
+  <tr><td>Referencia al cierre</td><td>${cop(d.ref)}/kg (${((d.price/d.ref-1)*100).toFixed(1)}%)</td></tr>
+  <tr><td>Modalidad</td><td>${TYPE[d.type]}</td></tr><tr><td>Origen</td><td>${d.city}</td></tr>
+  <tr><td>Fecha</td><td>${new Date(d.t).toLocaleString('es-CO')}</td></tr>
+  <tr><td>CO₂e evitado (aprox.)</td><td>${(d.qty/1000*m.co2).toFixed(2)} t</td></tr></table>
+  <div class="meta" style="margin-top:8px">Huella SHA-256</div><div class="mono">${d.hash}</div></div>
+  ${S.me===d.buyer||S.me===d.seller?`<div class="row" style="margin-top:12px"><span class="meta">Califique a la contraparte:</span>${[1,2,3,4,5].map(n=>`<button class="btn alt sm" onclick="rate('${S.me===d.buyer?d.seller:d.buyer}',${n})">${n}★</button>`).join('')}</div>`:''}`;
+  dlg.showModal();
+};
+window.rate=(u,n)=>{(S.ratings[u]=S.ratings[u]||[]).push(n);save();dlg.close();render();toast('Calificación registrada')};
+window.offerRfq=id=>{const q=S.rfqs.find(x=>x.id===id);show('publicar');$('pMat').value=q.mat;$('pQty').value=q.qty;$('pCity').value=q.city;$('pBase')._touched=false;suggest();toast('Formulario prellenado con la solicitud '+id)};
+window.delRfq=id=>{S.rfqs=S.rfqs.filter(x=>x.id!==id);save();render()};
+
+$('pubForm').onsubmit=e=>{e.preventDefault();
+  const l={id:'L'+(++S.seq),mat:$('pMat').value,qty:+$('pQty').value,city:$('pCity').value,type:$('pType').value,base:+$('pBase').value,
+   res:$('pRes').value?+$('pRes').value:null,grade:+$('pGrade').value,ends:Date.now()+(+$('pHrs').value||48)*H,seller:S.me,log:$('pLog').value,
+   desc:$('pDesc').value.trim(),state:'abierto',created:Date.now(),bids:[]};
+  S.lots.push(l);save();$('pBase')._touched=false;$('pDesc').value='';$('pRes').value='';
+  const hits=S.rfqs.filter(q=>q.mat===l.mat).length;
+  show('mercado');render();toast('Lote '+l.id+' publicado'+(hits?` · ${hits} solicitud(es) de compra notificadas`:''));
+};
+$('rfqForm').onsubmit=e=>{e.preventDefault();
+  S.rfqs.push({id:'R'+(++S.seq),mat:$('rMat').value,qty:+$('rQty').value,price:+$('rPrice').value||Math.round(ref($('rMat').value)),city:$('rCity').value,buyer:S.me,t:Date.now()});
+  save();$('rPrice').value='';render();toast('Solicitud publicada')};
+['pMat','pGrade','pQty'].forEach(i=>$(i).addEventListener('input',suggest));
+$('pBase').addEventListener('input',()=>$('pBase')._touched=true);
+$('pMat').addEventListener('change',()=>{$('pBase')._touched=false;suggest()});
+['fMat','fCity','fType','fState'].forEach(i=>$(i).onchange=renderLots);
+$('rMat').onchange=renderRfq;
+$('histMat').onchange=renderHist;
+$('trm').onchange=e=>{S.trm=+e.target.value||S.trm;save();render()};
+$('refTable').addEventListener('change',e=>{const t=e.target;if(!t.dataset.m)return;mat(t.dataset.m)[t.dataset.k]=+t.value;save();render()});
+$('usr').onchange=e=>{S.me=e.target.value;save();render();toast('Ahora opera como '+me().n+' ('+me().r+')')};
+$('reset').onclick=()=>{if(confirm('¿Restaurar los datos de demostración? Se pierden los cambios locales.')){S=demo();save();fillSelects();render()}};
+$('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem(KEY+'-theme',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem(KEY+'-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+function show(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='v-'+t))}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t)show(t)};
+const dlg=$('dlg');
+
+fillSelects();$('histMat').value='cobre';render();settle();
+setInterval(()=>{settle();if(!document.querySelector('#v-mercado').classList.contains('hidden'))renderLots()},30000);
+</script>
+</body>
+</html>
