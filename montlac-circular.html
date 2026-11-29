@@ -202,15 +202,37 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
   <h2>Análisis y estrategia</h2>
   <p class="lead">Propuesta de valor de referencia, mercado nacional e internacional, y hoja de ruta para mejorar la herramienta.</p>
   <div class="grid g2">
-    <div class="card">
-      <h3>1. Sobre la referencia (muraworld.com)</h3>
-      <p>El dominio <b>www.muraworld.com</b> no respondió durante el análisis y no se encontró información pública sobre "Mura". El actor colombiano más cercano es <b>MUTA</b> (mutaworld.com, desde 2014). MUTA gestiona aceite de cocina usado y reciclables, trabaja con recicladores de oficio formalizados y opera una plataforma de trazabilidad (<i>Smart Recycling Platform</i>). Las propuestas de valor típicas del segmento son:</p>
+    <div class="card" style="grid-column:1/-1">
+      <h3>1. Propuesta de valor de MUTA (mutaworld.com)</h3>
+      <p class="meta">Fuentes secundarias: Forbes Colombia, Common Fund, Aim2Flourish, The Circular Lab, SOSV, MIT Solve. El sitio oficial no se pudo consultar desde este entorno. Las cifras son reportadas por la propia empresa.</p>
+      <div class="grid g2">
+        <div>
+          <p><b>Quiénes son:</b> empresa colombiana nacida en 2014 en Barranquilla como <i>Reaceico</i> (recolección de aceite de cocina usado) y fundada por Alejandro Caiaffa. Hoy opera como <b>MUTA</b>, una empresa de reciclaje con tecnología que evoluciona hacia <b>SaaS para la industria del reciclaje</b>.</p>
+          <ul>
+            <li><b>Smart Recycling Platform:</b> tres productos, una app del generador, una app del recolector y una web de gestión. Ofrece trazabilidad completa desde el origen.</li>
+            <li><b>Generadores (empresas y hogares):</b> separan, solicitan la recolección y reciben pago por lo que entregan. Obtienen certificados y soporte para REP y ESG.</li>
+            <li><b>Recicladores:</b> unos 40 con contrato laboral formal, seguridad social y protocolos. La inclusión es su sello social.</li>
+            <li><b>Procesadores y bodegas (SaaS):</b> centralizan proveedores, consolidan volúmenes y precios y eliminan las hojas de cálculo.</li>
+            <li><b>Tracción:</b> unos 4,6 millones de kg reincorporados en 2023, unos 2.000 usuarios activos y cerca de USD 2 millones levantados (2024), con un plan de expansión a <b>México</b>.</li>
+          </ul>
+        </div>
+        <div>
+          <p><b>MUTA frente a Montlac Circular</b></p>
+          <div class="tw"><table>
+            <tr><th>Dimensión</th><th>MUTA</th><th>Montlac Circular</th></tr>
+            <tr><td>Rol</td><td>Operador de recolección + SaaS para recicladores</td><td>Mercado neutral (bolsa) entre oferta y demanda</td></tr>
+            <tr><td>Precio</td><td>Lo fija MUTA o la bodega al comprar</td><td>Se descubre por subasta frente a una referencia pública</td></tr>
+            <tr><td>Fuerte en</td><td>Última milla, trazabilidad, inclusión, aceite usado</td><td>Lotes industriales: metales, papel, plásticos y transparencia de precio</td></tr>
+            <tr><td>Cliente que paga</td><td>Generador y empresa de reciclaje (licencia)</td><td>Comisión por adjudicación, certificados y plan PRO</td></tr>
+            <tr><td>Hueco</td><td>No hay competencia de precio entre compradores</td><td>Aún sin logística propia ni app de recolección</td></tr>
+          </table></div>
+        </div>
+      </div>
+      <p><b>Lectura estratégica:</b> MUTA resolvió la <i>captura y trazabilidad</i> del material. Su propuesta de valor termina donde empieza la <i>formación del precio</i>. Montlac Circular no debe competir en recolección: debe ser la capa de <b>mercado e índice de precios</b>, con dos frentes:</p>
       <ul>
-        <li><b>Para el generador:</b> recolección certificada, cumplimiento de la REP (Res. 1407/2018) y reportes ESG.</li>
-        <li><b>Para el reciclador:</b> formalización, ingresos estables e inclusión.</li>
-        <li><b>Para la industria:</b> materia prima secundaria trazable.</li>
+        <li><b>Diferenciarse:</b> subasta, referencia transparente y contratos indexados para lotes industriales de 1 a 30 t.</li>
+        <li><b>Abrirse a alianzas:</b> conectar por API con operadores tipo MUTA para que sus volúmenes consolidados salgan a subasta en la plataforma. Ellos ganan mejor precio; Montlac gana liquidez desde el primer día.</li>
       </ul>
-      <p><b>Brecha que cubre Montlac Circular:</b> esos modelos son de <i>gestión y trazabilidad</i>, no de <i>formación de precio</i>. Aquí el valor se descubre en un mercado (subasta y referencia transparente) y no lo fija un intermediario.</p>
     </div>
     <div class="card">
       <h3>2. Mercado nacional (Colombia)</h3>
@@ -247,6 +269,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
         <li><b>KYC y antifraude de metales:</b> validar RUT y cámara de comercio, alertar sobre material con riesgo de hurto (cable de cobre, tapas, rieles) y llevar un registro de origen.</li>
         <li><b>Financiación de facturas:</b> anticipar el pago al proveedor con aliados financieros, cobrando una tasa sobre el flujo de transacciones.</li>
         <li><b>Exportación:</b> consolidar contenedores de cobre y aluminio con documentación lista (DEX, certificados) hacia EE. UU., Asia e India.</li>
+        <li><b>Alianzas con operadores de recolección (MUTA, Amazóniko, Ciclos, asociaciones de recicladores):</b> integrar sus inventarios por API para ofertarlos en subasta. Copiar de MUTA lo que funciona: apps separadas para generador y recolector, y recicladores formalizados como argumento ESG.</li>
         <li><b>Modelo de ingresos:</b> comisión del 1,5% al 3% por adjudicación, suscripción PRO (alertas, índice histórico, API), certificados y logística.</li>
       </ol>
     </div>
