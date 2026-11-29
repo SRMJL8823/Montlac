@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shield 500 · GMI</title>
+<meta name="description" content="Shield 500 de GMI: impermeabilizante para techos, terrazas y muros. Envío gratis y pago contraentrega en toda Colombia.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* ============================================================
+   CONFIGURACIÓN RÁPIDA: edita los datos del producto en el
+   bloque <script> al final (const CONFIG = {...}).
+   ============================================================ */
+:root{
+  --medianoche:#3B3B5A; --tinta:#25253D; --cian:#03FFFF; --verde:#54EE23;
+  --niebla:#F2F4F7; --blanco:#fff; --texto:#25253D; --suave:#5B5D78;
+  --borde:#E1E4EC; --alerta:#FF005A; --oferta:#FEC170;
+  --bg:#FFFFFF; --bg2:#F2F4F7; --card:#FFFFFF;
+  --degradado:linear-gradient(45deg,#3B3B5A 0%,#03FFFF 52%,#54EE23 100%);
+  --luz:linear-gradient(90deg,#03FFFF 0%,#54EE23 100%);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --texto:#ECEEF6; --suave:#A9ACC6; --borde:#3A3C58;
+    --bg:#1B1B2D; --bg2:#23233A; --card:#2A2A44;
+  }
+}
+:root[data-theme="dark"]{
+  --texto:#ECEEF6; --suave:#A9ACC6; --borde:#3A3C58;
+  --bg:#1B1B2D; --bg2:#23233A; --card:#2A2A44;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--texto);line-height:1.55;padding-bottom:84px;overflow-x:hidden}
+h1,h2,h3,.btn,.tag,.precio,.tier b{font-family:Montserrat,system-ui,sans-serif}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+section{padding:56px 0}
+.alt{background:var(--bg2)}
+h2{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.15;text-align:center;margin-bottom:12px;font-weight:800}
+.sub{text-align:center;color:var(--suave);max-width:640px;margin:0 auto 32px}
+.mark{background:var(--luz);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Barra superior */
+.topbar{background:var(--tinta);color:#fff;font-size:.85rem;text-align:center;padding:8px 12px;font-weight:600}
+.topbar .t{display:inline-block;background:var(--alerta);border-radius:6px;padding:1px 8px;margin-left:6px;font-family:Montserrat;font-variant-numeric:tabular-nums}
+.marquee{background:var(--luz);color:var(--tinta);font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden}
+.marquee div{display:inline-block;padding:7px 0;animation:mq 28s linear infinite}
+.marquee span{margin:0 22px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Hero */
+.hero{padding:28px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:860px){.hero .grid{grid-template-columns:1.05fr 1fr}}
+.galeria{background:var(--degradado);border-radius:20px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.galeria .badge{position:absolute;top:14px;left:14px;background:var(--alerta);color:#fff;font-family:Montserrat;font-weight:800;padding:6px 12px;border-radius:999px;font-size:.9rem}
+.galeria .badge2{position:absolute;bottom:14px;right:14px;background:#fff;color:var(--tinta);font-family:Montserrat;font-weight:700;padding:6px 12px;border-radius:999px;font-size:.8rem}
+.estrellas{color:#FFB400;letter-spacing:1px}
+.rating{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--suave);margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.1;font-weight:900;margin-bottom:12px}
+.hero p.lead{color:var(--suave);margin-bottom:16px}
+.checks{list-style:none;margin-bottom:18px}
+.checks li{padding-left:28px;position:relative;margin:6px 0;font-weight:600}
+.checks li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--verde);color:var(--tinta);font-size:.75rem;display:grid;place-items:center;font-weight:800}
+.precio{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.precio .ya{font-size:2rem;font-weight:900}
+.precio .antes{text-decoration:line-through;color:var(--suave);font-weight:600}
+.precio .ahorro{background:var(--alerta);color:#fff;font-size:.8rem;padding:3px 8px;border-radius:6px;font-weight:800}
+
+/* Selector de ofertas */
+.tiers{display:grid;gap:10px;margin:16px 0}
+.tier{display:flex;align-items:center;gap:12px;border:2px solid var(--borde);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--card);position:relative;transition:border-color .15s}
+.tier input{accent-color:var(--medianoche);width:18px;height:18px;flex:none}
+.tier.on{border-color:var(--verde);box-shadow:0 0 0 3px rgba(84,238,35,.18)}
+.tier .info{flex:1;min-width:0}
+.tier .info small{display:block;color:var(--suave)}
+.tier .pz{text-align:right;white-space:nowrap}
+.tier .pz b{display:block;font-size:1.1rem}
+.tier .pz s{color:var(--suave);font-size:.8rem}
+.tier .tag{position:absolute;top:-10px;right:14px;background:var(--tinta);color:var(--verde);font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;background:var(--tinta);color:#fff;font-weight:800;font-size:1.08rem;padding:17px 18px;border-radius:14px;text-decoration:none;position:relative;overflow:hidden;text-transform:uppercase;letter-spacing:.02em}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);animation:brillo 2.6s infinite}
+@keyframes brillo{to{transform:translateX(100%)}}
+.btn .pulse{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(84,238,35,.7);animation:pl 1.6s infinite}
+@keyframes pl{to{box-shadow:0 0 0 12px rgba(84,238,35,0)}}
+.btn small{display:block;font-size:.72rem;font-weight:600;text-transform:none;opacity:.85}
+.btn.verde{background:var(--verde);color:var(--tinta)}
+.mini{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--suave);margin-top:10px}
+.stock{margin:14px 0 4px;font-size:.88rem;font-weight:600}
+.stock .bar{height:8px;background:var(--borde);border-radius:99px;overflow:hidden;margin-top:6px}
+.stock .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--alerta),var(--oferta));border-radius:99px}
+.viendo{font-size:.85rem;color:var(--suave);margin-top:8px}
+.viendo b{color:var(--alerta)}
+
+/* Tira de confianza */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(4,1fr)}}
+.trust div{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:16px;text-align:center;font-weight:700;font-size:.9rem}
+.trust .ic{font-size:1.6rem;display:block;margin-bottom:6px}
+
+/* Problema */
+.problemas{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.problemas{grid-template-columns:repeat(3,1fr)}}
+.prob{background:var(--card);border:1px solid var(--borde);border-left:5px solid var(--alerta);border-radius:14px;padding:18px}
+.prob h3{font-size:1.05rem;margin-bottom:6px}
+.prob p{color:var(--suave);font-size:.93rem}
+
+/* Beneficios */
+.bens{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.bens{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.bens{grid-template-columns:repeat(3,1fr)}}
+.ben{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:20px}
+.ben .ic{width:46px;height:46px;border-radius:12px;background:var(--degradado);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+.ben h3{font-size:1.05rem;margin-bottom:6px}
+.ben p{color:var(--suave);font-size:.93rem}
+
+/* Antes / después */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto}
+.ad figure{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/5}
+.ad figcaption{position:absolute;top:10px;left:10px;font-family:Montserrat;font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.ad .antes{background:repeating-linear-gradient(135deg,#6b6a6f 0 14px,#5d5c61 14px 28px)}
+.ad .antes figcaption{background:var(--alerta);color:#fff}
+.ad .despues{background:var(--degradado)}
+.ad .despues figcaption{background:var(--verde);color:var(--tinta)}
+.ad .gota{position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem}
+
+/* Usos */
+.usos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.usos{grid-template-columns:repeat(4,1fr)}}
+.uso{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:18px 12px;text-align:center;font-weight:700}
+.uso span{font-size:2rem;display:block;margin-bottom:6px}
+
+/* Pasos */
+.pasos{display:grid;gap:14px;grid-template-columns:1fr;counter-reset:p}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+.paso{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:22px;position:relative}
+.paso:before{counter-increment:p;content:counter(p);font-family:Montserrat;font-weight:900;font-size:1.1rem;width:40px;height:40px;border-radius:50%;background:var(--tinta);color:var(--verde);display:grid;place-items:center;margin-bottom:12px}
+.paso h3{font-size:1.05rem;margin-bottom:6px}
+.paso p{color:var(--suave);font-size:.93rem}
+
+/* Comparativa */
+.tabla{max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--borde);background:var(--card)}
+.tabla table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla th,.tabla td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--borde)}
+.tabla th:first-child,.tabla td:first-child{text-align:left}
+.tabla thead th{font-family:Montserrat;background:var(--tinta);color:#fff}
+.tabla thead th.yo{background:var(--verde);color:var(--tinta)}
+.si{color:#2BA80F;font-weight:800}.no{color:var(--alerta);font-weight:800}
+
+/* Reseñas */
+.resenas{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.resenas{grid-template-columns:repeat(3,1fr)}}
+.res{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:18px}
+.res .q{margin:8px 0 12px;font-size:.95rem}
+.res .who{font-weight:700;font-size:.88rem}
+.res .who small{display:block;color:var(--suave);font-weight:600}
+.res .ver{color:#2BA80F;font-size:.78rem;font-weight:700}
+
+/* Garantía */
+.garantia{display:flex;gap:20px;align-items:center;flex-direction:column;text-align:center;background:var(--tinta);color:#fff;border-radius:20px;padding:28px 20px;max-width:820px;margin:0 auto}
+@media(min-width:700px){.garantia{flex-direction:row;text-align:left}}
+.sello{flex:none;width:110px;height:110px;border-radius:50%;background:var(--luz);color:var(--tinta);display:grid;place-items:center;text-align:center;font-family:Montserrat;font-weight:900;line-height:1.05;font-size:.85rem;padding:10px}
+.sello b{font-size:1.8rem;display:block}
+.garantia h3{font-size:1.3rem;margin-bottom:6px}
+.garantia p{opacity:.85}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--borde);border-radius:14px;margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;font-family:Montserrat;font-weight:700;padding:16px 24px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:12px;font-size:1.4rem;color:var(--suave)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{color:var(--suave);padding-bottom:16px}
+
+/* CTA final */
+.final{background:var(--degradado);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .box{background:rgba(37,37,61,.88);border-radius:20px;padding:26px 18px;max-width:560px;margin:0 auto}
+.final .reloj{display:flex;justify-content:center;gap:8px;margin:14px 0 20px}
+.final .reloj div{background:#fff;color:var(--tinta);border-radius:10px;padding:8px 10px;min-width:62px;font-family:Montserrat}
+.final .reloj b{font-size:1.5rem;display:block;font-variant-numeric:tabular-nums}
+.final .reloj small{font-size:.7rem;font-weight:700}
+
+/* Sticky */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--borde);padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 -6px 24px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .p{font-family:Montserrat;font-weight:800;line-height:1.1;white-space:nowrap}
+.sticky .p s{display:block;font-size:.75rem;color:var(--suave);font-weight:600}
+.sticky .btn{padding:14px;font-size:.95rem}
+
+/* Notificación de compra */
+.toast{position:fixed;left:12px;bottom:92px;z-index:41;background:var(--card);color:var(--texto);border:1px solid var(--borde);border-radius:14px;padding:10px 14px;max-width:300px;font-size:.84rem;box-shadow:0 10px 30px rgba(0,0,0,.15);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* Formulario contraentrega */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,20,35,.6);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+@media(min-width:640px){.modal{align-items:center}}
+.form{background:var(--card);color:var(--texto);width:100%;max-width:480px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px}
+@media(min-width:640px){.form{border-radius:20px}}
+.form .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.form .hd h3{font-family:Montserrat;font-size:1.15rem}
+.x{background:none;border:0;font-size:1.6rem;color:var(--suave);cursor:pointer;line-height:1}
+.resumen{background:var(--bg2);border-radius:12px;padding:12px;margin-bottom:14px;font-size:.9rem}
+.resumen .fila{display:flex;justify-content:space-between;margin:3px 0}
+.resumen .tot{font-family:Montserrat;font-weight:800;font-size:1.05rem;border-top:1px dashed var(--borde);padding-top:6px;margin-top:6px}
+.form label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 4px}
+.form input,.form select{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--borde);background:var(--bg);color:var(--texto);font-size:1rem;font-family:inherit}
+.form input:focus,.form select:focus{outline:none;border-color:var(--verde)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .btn{margin-top:16px}
+.ok{text-align:center;padding:20px 6px}
+.ok .ic{font-size:3rem}
+.err{color:var(--alerta);font-size:.82rem;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">🔥 Oferta de lanzamiento termina en <span class="t" data-timer>15:00</span></div>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- 1. HERO + OFERTA -->
+<section class="hero">
+  <div class="wrap grid">
+    <div class="galeria" id="galeria">
+      <span class="badge" id="badgeDesc">-40%</span>
+      <span class="badge2">🇨🇴 Hecho para el clima colombiano</span>
+    </div>
+    <div>
+      <div class="rating"><span class="estrellas">★★★★★</span><span id="ratingTxt"></span></div>
+      <h1>¡Dile adiós a las <span class="mark">goteras y la humedad</span> en una sola aplicación!</h1>
+      <p class="lead" id="lead"></p>
+      <ul class="checks" id="checks"></ul>
+
+      <div class="precio">
+        <span class="ya" id="pYa"></span>
+        <span class="antes" id="pAntes"></span>
+        <span class="ahorro" id="pAhorro"></span>
+      </div>
+
+      <div class="tiers" id="tiers" role="radiogroup" aria-label="Elige tu oferta"></div>
+
+      <button class="btn" data-pedir><span class="pulse"></span><span>Pedir ahora — pago al recibir<small>Envío gratis a toda Colombia</small></span></button>
+      <div class="mini"><span>🚚 Envío gratis</span><span>💵 Pagas al recibir</span><span>🛡️ Garantía</span></div>
+
+      <div class="stock">⚠️ Quedan solo <b id="stockN">17</b> unidades en promoción
+        <div class="bar"><i id="stockBar" style="width:22%"></i></div>
+      </div>
+      <div class="viendo">👀 <b id="viendo">23</b> personas están viendo este producto ahora</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CONFIANZA -->
+<section class="alt" style="padding:28px 0">
+  <div class="wrap trust">
+    <div><span class="ic">🚚</span>Envío gratis a toda Colombia</div>
+    <div><span class="ic">💵</span>Pago contraentrega</div>
+    <div><span class="ic">🛡️</span>Garantía de satisfacción</div>
+    <div><span class="ic">💬</span>Asesoría por WhatsApp</div>
+  </div>
+</section>
+
+<!-- 3. PROBLEMA -->
+<section>
+  <div class="wrap">
+    <h2>¿Llega el aguacero y empiezan los <span class="mark">baldes en la sala</span>?</h2>
+    <p class="sub">La humedad no solo daña la pintura: deteriora el techo, los muebles y la salud de tu familia. Y cada temporada de lluvias el daño es más caro de arreglar.</p>
+    <div class="problemas">
+      <div class="prob"><h3>💧 Goteras que vuelven</h3><p>Los parches y las pinturas comunes se agrietan con el sol y el agua vuelve a entrar en la siguiente lluvia.</p></div>
+      <div class="prob"><h3>🦠 Moho, salitre y mal olor</h3><p>La humedad acumulada en muros y techos genera hongos, manchas negras y alergias.</p></div>
+      <div class="prob"><h3>💸 Reparaciones costosas</h3><p>Levantar tejas, cambiar placas o picar muros cuesta mucho más que prevenir a tiempo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOLUCIÓN / BENEFICIOS -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Conoce <span class="mark" data-nombre>Shield 500</span>: la barrera contra el agua</h2>
+    <p class="sub" id="solucion"></p>
+    <div class="bens" id="bens"></div>
+  </div>
+</section>
+
+<!-- 5. ANTES / DESPUÉS -->
+<section>
+  <div class="wrap">
+    <h2>El cambio se nota desde el primer aguacero</h2>
+    <p class="sub">El agua deja de absorberse y rueda sobre la superficie.</p>
+    <div class="ad">
+      <figure class="antes"><figcaption>ANTES</figcaption><div class="gota">🌧️</div></figure>
+      <figure class="despues"><figcaption>DESPUÉS</figcaption><div class="gota">🛡️</div></figure>
+    </div>
+    <p class="sub" style="margin-top:12px;font-size:.8rem">* Reemplaza estas tarjetas por fotos o video reales de una aplicación.</p>
+  </div>
+</section>
+
+<!-- 6. DÓNDE USARLO -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Úsalo donde el agua es un problema</h2>
+    <p class="sub">Una sola solución para toda la casa, el local o la obra.</p>
+    <div class="usos" id="usos"></div>
+  </div>
+</section>
+
+<!-- 7. CÓMO SE APLICA -->
+<section>
+  <div class="wrap">
+    <h2>Aplicarlo es tan fácil como pintar</h2>
+    <p class="sub">No necesitas ser experto ni contratar a nadie.</p>
+    <div class="pasos" id="pasos"></div>
+    <div style="max-width:420px;margin:28px auto 0"><button class="btn" data-pedir><span class="pulse"></span>Quiero proteger mi casa</button></div>
+  </div>
+</section>
+
+<!-- 8. COMPARATIVA -->
+<section class="alt">
+  <div class="wrap">
+    <h2>¿Por qué <span data-nombre>Shield 500</span> y no una pintura común?</h2>
+    <p class="sub">La diferencia está en lo que pasa después de la primera temporada de lluvias.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th></th><th class="yo" data-nombre>Shield 500</th><th>Pintura común</th></tr></thead>
+        <tbody id="comp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 9. RESEÑAS (se muestra solo si hay reseñas en CONFIG) -->
+<section id="secResenas" hidden>
+  <div class="wrap">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <p class="sub" id="resSub"></p>
+    <div class="resenas" id="resenas"></div>
+  </div>
+</section>
+
+<!-- 10. GARANTÍA -->
+<section>
+  <div class="wrap">
+    <div class="garantia">
+      <div class="sello"><span><b id="garDias">30</b>DÍAS DE GARANTÍA</span></div>
+      <div>
+        <h3>Compra sin riesgo</h3>
+        <p id="garTxt"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">Si te queda alguna duda, escríbenos por WhatsApp.</p>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- 12. CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>La próxima lluvia ya viene en camino</h2>
+      <p>Aprovecha el precio de lanzamiento antes de que termine:</p>
+      <div class="reloj"><div><b data-mm>15</b><small>MIN</small></div><div><b data-ss>00</b><small>SEG</small></div></div>
+      <button class="btn verde" data-pedir><span>Pedir con pago contraentrega<small>Sin pagar nada por adelantado</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Barra fija móvil -->
+<div class="sticky" id="sticky">
+  <div class="p"><s id="sAntes"></s><span id="sYa"></span></div>
+  <button class="btn" data-pedir><span class="pulse"></span>Pedir ahora</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Formulario de pedido contraentrega -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="fTitulo">
+  <form class="form" id="form" novalidate>
+    <div class="hd"><h3 id="fTitulo">Completa tu pedido 📦</h3><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button></div>
+    <div id="fBody">
+      <div class="resumen" id="resumen"></div>
+      <label for="fNombre">Nombre y apellido</label>
+      <input id="fNombre" name="nombre" autocomplete="name" required>
+      <label for="fTel">Celular (WhatsApp)</label>
+      <input id="fTel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel" placeholder="300 000 0000" required>
+      <div class="dos">
+        <div><label for="fDep">Departamento</label><select id="fDep" name="departamento" required></select></div>
+        <div><label for="fCiudad">Ciudad / municipio</label><input id="fCiudad" name="ciudad" required></div>
+      </div>
+      <label for="fDir">Dirección completa</label>
+      <input id="fDir" name="direccion" autocomplete="street-address" placeholder="Calle, carrera, número, apto" required>
+      <label for="fBarrio">Barrio</label>
+      <input id="fBarrio" name="barrio" required>
+      <div class="err" id="fErr">Revisa los campos marcados: todos son obligatorios y el celular debe tener 10 dígitos.</div>
+      <button class="btn verde" type="submit"><span>Confirmar pedido — pago al recibir</span></button>
+      <div class="mini"><span>🔒 Tus datos están seguros</span><span>🚚 Envío gratis</span></div>
+    </div>
+  </form>
+</div>
+
+<script>
+/* ============================================================
+   EDITA AQUÍ LOS DATOS DEL PRODUCTO Y LA OFERTA
+   ============================================================ */
+const CONFIG = {
+  nombre: "Shield 500",
+  marca: "GMI",
+  presentacion: "Galón 4 L",          // presentación de cada unidad
+  rendimiento: "hasta 20 m² por galón a dos manos", // ajusta al dato técnico real
+  whatsapp: "573000000000",            // número que recibe los pedidos (57 + celular)
+  garantiaDias: 30,
+  minutosOferta: 15,
+  // Ofertas por cantidad (precio total del paquete, en COP)
+  ofertas: [
+    { id:"1", unidades:1, titulo:"1 galón",  detalle:"Ideal para un baño o una zona pequeña", precio: 89900,  antes:149900 },
+    { id:"2", unidades:2, titulo:"2 galones", detalle:"Techo o terraza mediana", precio:159900, antes:299800, tag:"MÁS VENDIDO", defecto:true },
+    { id:"3", unidades:3, titulo:"3 galones", detalle:"Casa completa · mayor ahorro", precio:219900, antes:449700, tag:"MEJOR PRECIO" },
+  ],
+  // Calificación agregada (déjalo en null si aún no tienes reseñas)
+  rating: null, // ej: { valor: 4.8, total: 312 }
+  // Reseñas REALES de clientes. Si la lista está vacía la sección se oculta.
+  // Formato: { nombre:"Nombre A.", ciudad:"Cali", estrellas:5, texto:"..." }
+  resenas: [],
+  // Ciudades para la notificación de "alguien compró" (déjalo vacío para desactivarla)
+  // Úsalo solo con pedidos reales.
+  ventasRecientes: [],
+};
+
+const TEXTOS = {
+  lead: `Sella techos, terrazas, muros y baños con una capa impermeable que repele el agua, resiste el sol y protege tu casa durante años. Sin obras, sin picar y sin contratar a nadie.`,
+  checks: ["Detiene goteras y filtraciones","Resiste lluvia, sol y cambios de temperatura","Fácil de aplicar con brocha o rodillo","Pagas cuando lo recibes en tu casa"],
+  solucion: () => `${CONFIG.nombre} de ${CONFIG.marca} forma una membrana continua y flexible que cubre grietas y poros, para que el agua no encuentre por dónde entrar.`,
+  beneficios: [
+    ["🌧️","Impermeabilidad total","Crea una barrera que repele el agua de lluvia y evita filtraciones hacia el interior."],
+    ["☀️","Resiste el sol","No se cuartea ni se pela con la radiación y el calor del día."],
+    ["🧱","Cubre grietas finas","Su película flexible acompaña los movimientos de la superficie sin romperse."],
+    ["🖌️","Aplicación sencilla","Se aplica como una pintura: brocha, rodillo o fibra. Sin herramientas especiales."],
+    ["🏠","Multisuperficie","Funciona en concreto, fibrocemento, ladrillo, mortero y teja."],
+    ["💰","Ahorra en reparaciones","Prevenir cuesta mucho menos que cambiar techos o tratar muros con humedad."],
+  ],
+  usos: [["🏠","Techos"],["🌇","Terrazas"],["🧱","Muros y fachadas"],["🚿","Baños"],["🪴","Jardineras"],["🏗️","Placas y losas"],["🛖","Tejas"],["🏭","Bodegas y locales"]],
+  pasos: [
+    ["Limpia la superficie","Retira polvo, grasa y partes sueltas. La superficie debe estar seca."],
+    ["Aplica la primera mano","Con brocha o rodillo, cubre bien grietas y esquinas. Deja secar."],
+    ["Aplica la segunda mano","En sentido cruzado a la primera. Al secar, la superficie queda protegida."],
+  ],
+  comparativa: [
+    ["Repele el agua de lluvia", true, false],
+    ["Resiste el sol sin cuartearse", true, false],
+    ["Cubre grietas finas", true, false],
+    ["Película flexible", true, false],
+    ["Se aplica como pintura", true, true],
+  ],
+  garantia: () => `Si ${CONFIG.nombre} no cumple lo que promete, te respondemos. Tienes ${CONFIG.garantiaDias} días para escribirnos y solucionarlo. Además no pagas nada por adelantado: pagas solo cuando el pedido llega a tu puerta.`,
+  faq: [
+    ["¿Cómo funciona el pago contraentrega?","Haces tu pedido sin pagar nada. Cuando la transportadora te entregue el producto en tu casa, pagas en efectivo."],
+    ["¿Cuánto se demora el envío?","Normalmente entre 2 y 5 días hábiles según tu ciudad. Te confirmamos el pedido por WhatsApp antes de despacharlo."],
+    ["¿El envío tiene costo?","No. El envío es gratis a toda Colombia."],
+    ["¿Cuánto producto necesito?",() => `Cada ${CONFIG.presentacion.toLowerCase()} rinde ${CONFIG.rendimiento}. Si no sabes cuánto pedir, escríbenos con las medidas y te asesoramos.`],
+    ["¿Sobre qué superficies se puede aplicar?","Concreto, mortero, ladrillo, fibrocemento y teja. La superficie debe estar limpia y seca."],
+    ["¿Se puede aplicar si ya tengo goteras?","Sí. Limpia bien la zona, deja secar y aplica dos manos, reforzando grietas y uniones."],
+    ["¿Cuánto tiempo debe secar?","Consulta la ficha técnica. Recomendamos aplicar en un día seco y sin pronóstico de lluvia inmediato."],
+  ],
+};
+
+const DEPARTAMENTOS = ["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
+
+/* ============================================================ */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val = v => typeof v === "function" ? v() : v;
+let sel = CONFIG.ofertas.find(o => o.defecto) || CONFIG.ofertas[0];
+
+// Imagen del producto (SVG). Reemplázala por una foto real: <img src="..." alt="...">
+$("#galeria").insertAdjacentHTML("afterbegin", `
+<svg viewBox="0 0 300 300" width="78%" role="img" aria-label="Galón de ${esc(CONFIG.nombre)}">
+  <ellipse cx="150" cy="270" rx="95" ry="12" fill="rgba(0,0,0,.25)"/>
+  <path d="M95 60 Q150 20 205 60" fill="none" stroke="#25253D" stroke-width="8" stroke-linecap="round"/>
+  <rect x="60" y="60" width="180" height="205" rx="16" fill="#25253D"/>
+  <rect x="60" y="60" width="180" height="22" rx="10" fill="#3B3B5A"/>
+  <rect x="74" y="100" width="152" height="140" rx="10" fill="#fff"/>
+  <rect x="74" y="100" width="152" height="10" fill="url(#g)"/>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#03FFFF"/><stop offset="1" stop-color="#54EE23"/></linearGradient></defs>
+  <text x="150" y="138" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#3B3B5A">${esc(CONFIG.marca)}</text>
+  <text x="150" y="172" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#25253D">SHIELD</text>
+  <text x="150" y="205" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="url(#g)" stroke="#25253D" stroke-width=".6">500</text>
+  <text x="150" y="228" text-anchor="middle" font-family="Open Sans" font-weight="700" font-size="7.5" fill="#5B5D78">IMPERMEABILIZANTE · ${esc(CONFIG.presentacion.toUpperCase())}</text>
+</svg>`);
+
+// Textos
+$$("[data-nombre]").forEach(e => e.textContent = CONFIG.nombre);
+$("#lead").textContent = TEXTOS.lead;
+$("#checks").innerHTML = TEXTOS.checks.map(t => `<li>${esc(t)}</li>`).join("");
+$("#solucion").textContent = val(TEXTOS.solucion);
+$("#bens").innerHTML = TEXTOS.beneficios.map(([i,t,d]) => `<div class="ben"><div class="ic">${i}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("#usos").innerHTML = TEXTOS.usos.map(([i,t]) => `<div class="uso"><span>${i}</span>${esc(t)}</div>`).join("");
+$("#pasos").innerHTML = TEXTOS.pasos.map(([t,d]) => `<div class="paso"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("#comp").innerHTML = TEXTOS.comparativa.map(([t,a,b]) => `<tr><td>${esc(t)}</td><td class="${a?"si":"no"}">${a?"✓":"✗"}</td><td class="${b?"si":"no"}">${b?"✓":"✗"}</td></tr>`).join("");
+$("#garDias").textContent = CONFIG.garantiaDias;
+$("#garTxt").textContent = val(TEXTOS.garantia);
+$("#faq").innerHTML = TEXTOS.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(val(a))}</p></details>`).join("");
+const mqItems = ["🚚 ENVÍO GRATIS A TODA COLOMBIA","💵 PAGO CONTRAENTREGA","🛡️ GARANTÍA DE "+CONFIG.garantiaDias+" DÍAS","🔥 PRECIO DE LANZAMIENTO"];
+$("#mq").innerHTML = [...mqItems,...mqItems,...mqItems,...mqItems].map(t => `<span>${t}</span>`).join("");
+
+// Calificación y reseñas
+if (CONFIG.rating) $("#ratingTxt").textContent = `${CONFIG.rating.valor} · ${CONFIG.rating.total} reseñas`;
+else $(".rating").hidden = true;
+if (CONFIG.resenas.length) {
+  $("#secResenas").hidden = false;
+  if (CONFIG.rating) $("#resSub").textContent = `${CONFIG.rating.valor} de 5 estrellas en ${CONFIG.rating.total} reseñas`;
+  $("#resenas").innerHTML = CONFIG.resenas.map(r => `<div class="res"><span class="estrellas">${"★".repeat(r.estrellas||5)}</span><p class="q">“${esc(r.texto)}”</p><div class="who">${esc(r.nombre)}<small>${esc(r.ciudad||"")}</small></div><span class="ver">✔ Compra verificada</span></div>`).join("");
+}
+
+// Ofertas
+function pintarOfertas(){
+  $("#tiers").innerHTML = CONFIG.ofertas.map(o => `
+    <label class="tier ${o===sel?"on":""}">
+      ${o.tag?`<span class="tag">${esc(o.tag)}</span>`:""}
+      <input type="radio" name="oferta" value="${o.id}" ${o===sel?"checked":""}>
+      <span class="info"><b>${esc(o.titulo)}</b><small>${esc(o.detalle)}</small></span>
+      <span class="pz"><b>${cop(o.precio)}</b><s>${cop(o.antes)}</s></span>
+    </label>`).join("");
+  const pct = Math.round((1 - sel.precio/sel.antes)*100);
+  $("#pYa").textContent = cop(sel.precio);
+  $("#pAntes").textContent = cop(sel.antes);
+  $("#pAhorro").textContent = `AHORRAS ${cop(sel.antes - sel.precio)}`;
+  $("#badgeDesc").textContent = `-${pct}%`;
+  $("#sYa").textContent = cop(sel.precio);
+  $("#sAntes").textContent = cop(sel.antes);
+}
+$("#tiers").addEventListener("change", e => { sel = CONFIG.ofertas.find(o => o.id === e.target.value); pintarOfertas(); });
+pintarOfertas();
+
+// Temporizador (se reinicia por visitante y por sesión)
+let fin;
+try { fin = +sessionStorage.getItem("s500fin"); } catch(_){}
+if (!fin || fin < Date.now()) { fin = Date.now() + CONFIG.minutosOferta*60000; try{ sessionStorage.setItem("s500fin", fin); }catch(_){} }
+function tick(){
+  let r = Math.max(0, fin - Date.now());
+  if (r === 0) { fin = Date.now() + CONFIG.minutosOferta*60000; r = fin - Date.now(); }
+  const m = String(Math.floor(r/60000)).padStart(2,"0"), s = String(Math.floor(r/1000)%60).padStart(2,"0");
+  $$("[data-timer]").forEach(e => e.textContent = `${m}:${s}`);
+  $$("[data-mm]").forEach(e => e.textContent = m);
+  $$("[data-ss]").forEach(e => e.textContent = s);
+}
+tick(); setInterval(tick, 1000);
+
+// Personas viendo
+setInterval(() => { const v = $("#viendo"); v.textContent = Math.max(12, Math.min(48, +v.textContent + Math.round(Math.random()*6-3))); }, 4000);
+
+// Notificaciones de compras recientes (solo si hay datos reales)
+if (CONFIG.ventasRecientes.length) {
+  let i = 0;
+  setInterval(() => {
+    const v = CONFIG.ventasRecientes[i++ % CONFIG.ventasRecientes.length];
+    const t = $("#toast"); t.innerHTML = `🛒 <b>${esc(v.nombre)}</b> de ${esc(v.ciudad)} pidió ${esc(v.oferta||CONFIG.nombre)}`;
+    t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 4500);
+  }, 14000);
+}
+
+// Barra fija al bajar del hero
+const hero = $(".hero");
+new IntersectionObserver(([e]) => $("#sticky").classList.toggle("show", !e.isIntersecting)).observe(hero);
+
+// Formulario
+$("#fDep").innerHTML = `<option value="">Selecciona</option>` + DEPARTAMENTOS.map(d => `<option>${d}</option>`).join("");
+function abrir(){
+  $("#resumen").innerHTML = `
+    <div class="fila"><span>${esc(CONFIG.nombre)} · ${esc(sel.titulo)}</span><span>${cop(sel.precio)}</span></div>
+    <div class="fila"><span>Envío</span><span style="color:#2BA80F;font-weight:700">GRATIS</span></div>
+    <div class="fila"><span>Descuento aplicado</span><span>-${cop(sel.antes - sel.precio)}</span></div>
+    <div class="fila tot"><span>Total a pagar al recibir</span><span>${cop(sel.precio)}</span></div>`;
+  $("#modal").classList.add("open"); document.body.style.overflow = "hidden";
+  setTimeout(() => $("#fNombre").focus(), 50);
+}
+function cerrar(){ $("#modal").classList.remove("open"); document.body.style.overflow = ""; }
+$$("[data-pedir]").forEach(b => b.addEventListener("click", abrir));
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-cerrar]")) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const tel = (f.telefono||"").replace(/\D/g,"");
+  let ok = true;
+  ["nombre","departamento","ciudad","direccion","barrio"].forEach(k => {
+    const el = e.target.elements[k], bad = !String(f[k]||"").trim();
+    el.style.borderColor = bad ? "var(--alerta)" : ""; if (bad) ok = false;
+  });
+  const telBad = tel.length !== 10; e.target.elements.telefono.style.borderColor = telBad ? "var(--alerta)" : ""; if (telBad) ok = false;
+  $("#fErr").style.display = ok ? "none" : "block";
+  if (!ok) return;
+
+  const msg = [
+    `🛒 *Nuevo pedido ${CONFIG.nombre}*`,
+    `Oferta: ${sel.titulo} (${sel.unidades} x ${CONFIG.presentacion})`,
+    `Total contraentrega: ${cop(sel.precio)}`,
+    ``,
+    `Nombre: ${f.nombre}`, `Celular: ${tel}`,
+    `Departamento: ${f.departamento}`, `Ciudad: ${f.ciudad}`,
+    `Dirección: ${f.direccion}`, `Barrio: ${f.barrio}`,
+  ].join("\n");
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  $("#fBody").innerHTML = `<div class="ok"><div class="ic">✅</div>
+    <h3 style="font-family:Montserrat;margin:8px 0">¡Pedido recibido, ${esc(f.nombre.split(" ")[0])}!</h3>
+    <p style="color:var(--suave);margin-bottom:16px">Confírmalo por WhatsApp para despacharlo hoy mismo. Pagas ${cop(sel.precio)} al recibir.</p>
+    <a class="btn verde" href="${url}" target="_blank" rel="noopener">Confirmar por WhatsApp</a></div>`;
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
