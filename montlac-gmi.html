@@ -287,7 +287,7 @@ const S = {
   carteraAbierta:null, abono:null, confirmar:null,
   precioDirty:{},
   estudios:[], cred:null, assets:null, sample:null, iaBusy:null, iaMsg:null, subiendo:false,
-  mcp:null, lectura:null, recep:null, firmando:false, correo:null, enviando:false,
+  mcp:null, lectura:null, recep:null, firmando:false, correo:null, enviando:false, rutFile:null, gmailEstado:null,
 };
 
 /* --------------------------------------------------------------- utilidades */
@@ -531,7 +531,8 @@ function vistaLista(tipo){
 function colsLista(tipo){
   const num = d => `<span class="tag">${esc(d.numero)}</span>`;
   const cli = d => `${esc(d.cliente?.nombre||"—")}${d.cliente?.nit?`<div class="hint">NIT ${esc(d.cliente.nit)}</div>`:""}`;
-  if(tipo==="cot") return [["Número",num],["Fecha",d=>fecha(d.fecha)],["Cliente",cli],["Total",d=>fmt$(totales(d).total),"r num"],["Estado",d=>pillEstado(tipo,d.estado)]];
+  if(tipo==="cot") return [["Número",num],["Fecha",d=>fecha(d.fecha)],["Cliente",cli],["Total",d=>fmt$(totales(d).total),"r num"],["Estado",d=>pillEstado(tipo,d.estado)],
+    ["Envío",d=>{ const e=(d.envios||[]).slice(-1)[0]; return `${e?`<div class="hint">Enviada ${fecha(e.fecha)} a ${esc(e.a)}</div>`:""}${S.mcp?`<button class="btn btn-sm" data-enviar="${esc(d.id)}">${e?"Reenviar":"Enviar oferta"}</button>`:""}`; }]];
   if(tipo==="ven") return [["Número",num],["Fecha",d=>fecha(d.fecha)],["Cliente",cli],["Pago",d=>`${esc(d.formaPago)}${d.formaPago==="Crédito"?`<div class="hint">vence ${fecha(d.vence)}</div>`:""}`],
     ["Total",d=>fmt$(totales(d).total),"r num"],["Saldo",d=>fmt$(saldo(d)),"r num"],["Estado",d=>{const [l,c]=estadoPago(d);return `<span class="pill ${c}"><i></i>${l}</span>`;}],
     ["Remisión",d=>{const r=remisionesDeVenta(d);return r.length?r.map(x=>`<span class="tag">${esc(x.numero)}</span>`).join(" "):`<span class="hint">Sin remisión</span>`;}]];
@@ -554,6 +555,8 @@ function cablearLista(){
   $("#nuevo").onclick = () => { S.editTipo=tipo; S.edit=nuevoDoc(tipo); pintar(); window.scrollTo(0,0); };
   const q=$("#f-q"); if(q) q.oninput = () => { S.f.q=q.value; pintar(); };
   const e=$("#f-estado"); if(e) e.onchange = () => { S.f.estado=e.value; pintar(); };
+  $$("[data-enviar]").forEach(b => b.onclick = ev => { ev.stopPropagation(); const d=S[TIPOS[tipo].col].find(x=>x.id===b.dataset.enviar); if(!d) return;
+    S.editTipo=tipo; S.edit=clone(d); S.confirmar=null; S.correo={ a:d.cliente?.email||"", cc:S.config.email||"" }; pintar(); window.scrollTo(0,0); });
   $$("[data-abrir]").forEach(tr => tr.onclick = () => { const d=S[TIPOS[tipo].col].find(x=>x.id===tr.dataset.abrir); if(d){ S.editTipo=tipo; S.edit=clone(d); S.confirmar=null; pintar(); window.scrollTo(0,0); } });
 }
 
@@ -567,7 +570,7 @@ function vistaEditor(){
     <div><span class="eyebrow">${t.titulo}</span><h1>${esc(d.numero)}</h1></div>
     <div class="spacer row">
       ${!d._nuevo?`<button class="btn" id="pdf">Descargar PDF</button>`:""}
-      ${!d._nuevo&&S.mcp?`<button class="btn" id="correo">Enviar por correo</button>`:""}
+      ${!d._nuevo&&S.mcp?`<button class="btn ${tipo==="cot"?"btn-lime":""}" id="correo">${tipo==="cot"?"Enviar oferta":"Enviar por correo"}</button>`:""}
       ${tipo==="cot"&&!d._nuevo?`<button class="btn btn-lime" id="a-venta">Convertir en venta</button>`:""}
       ${tipo==="ven"&&!d._nuevo&&d.estado!=="Anulada"?`<button class="btn btn-lime" id="a-rem">Crear remisión</button>`:""}
       <button class="btn btn-primary" id="guardar">Guardar</button>
@@ -1090,12 +1093,13 @@ function vistaEntidad(key){
     <div class="card-b" style="padding-bottom:0"><div class="toolbar"><input type="search" id="f-q" placeholder="Buscar…" value="${esc(S.f.q)}"><span class="hint spacer">${xs.length} registro(s)</span></div></div>
     ${!S[E.col].length?`<div class="empty"><b>Aún no hay ${E.plural.toLowerCase()}</b>Registra el primero con «Nuevo ${E.titulo.toLowerCase()}».</div>`:`
     <div class="tablewrap"><table><thead><tr>${key==="clientes"
-      ?`<th>Cliente</th><th>Contacto</th><th>Teléfono / correo</th><th>Ciudad</th><th class="r">Plazo</th><th class="r">Saldo cartera</th><th>Crédito</th>`
+      ?`<th>Cliente</th><th>Contacto</th><th>Teléfono / correo</th><th>Ciudad</th><th class="r">Plazo</th><th class="r">Saldo cartera</th><th>RUT</th><th>Crédito</th>`
       :`<th>Empresa</th><th>Conductor</th><th>Placa</th><th>Teléfono</th><th>Ciudad / ruta</th><th class="r">Remisiones</th>`}</tr></thead><tbody>
     ${xs.map(x=> key==="clientes"
       ? `<tr class="click" data-ent="${esc(x.id)}"><td><b>${esc(x.nombre)}</b><div class="hint">${esc(x.nit?"NIT "+x.nit:"")}</div></td><td>${esc(x.contacto||"—")}<div class="hint">${esc(x.cargo||"")}</div></td>
          <td>${esc(x.telefono||"—")}<div class="hint">${esc(x.email||"")}</div></td><td>${esc(x.ciudad||"—")}</td><td class="r num">${x.plazo?esc(x.plazo)+" d":"—"}</td>
-         <td class="r num">${fmt$(S.ventas.filter(v=>v.clienteId===x.id).reduce((s,v)=>s+saldo(v),0))}</td><td>${pillCred(estudioDe(x.id)?.decision?.estado)}</td></tr>`
+         <td class="r num">${fmt$(S.ventas.filter(v=>v.clienteId===x.id).reduce((s,v)=>s+saldo(v),0))}</td>
+         <td>${rutDe(x.id)?`<span class="pill p-ok"><i></i>Adjunto</span>`:`<span class="pill p-mute">Falta</span>`}</td><td>${pillCred(estudioDe(x.id)?.decision?.estado)}</td></tr>`
       : `<tr class="click" data-ent="${esc(x.id)}"><td><b>${esc(x.empresa||"—")}</b><div class="hint">${esc(x.nit?"NIT "+x.nit:"")}</div></td><td>${esc(x.conductor||"—")}<div class="hint">${esc(x.cedula?"CC "+x.cedula:"")}</div></td>
          <td>${x.placa?`<span class="tag">${esc(x.placa)}</span>`:"—"}<div class="hint">${esc(x.vehiculo||"")}</div></td><td>${esc(x.telefono||"—")}</td><td>${esc(x.ciudad||"—")}</td>
          <td class="r num">${S.remisiones.filter(r=>r.transportadorId===x.id).length}</td></tr>`).join("")}
@@ -1105,6 +1109,7 @@ function vistaEntidad(key){
 function formEntidad(key){
   const E=ENT[key], x=S.ent.data;
   return `<section class="card" style="margin-bottom:14px"><div class="card-h"><h2>${S.ent.nuevo?"Nuevo "+E.titulo.toLowerCase():esc(x.nombre||x.empresa)}</h2></div><div class="card-b stack">
+    ${key==="clientes"?bloqueRUT(x):""}
     <div class="g4">${E.campos.map(([k,l,t="text",span])=>`<label class="f ${span?"span2":""}"><span>${l}</span><input type="${t}" id="e-${k}" data-e="${k}" value="${esc(x[k]??"")}"></label>`).join("")}</div>
     ${key==="clientes"&&!S.ent.nuevo?seccionDocsCliente(x):""}
     ${key==="clientes"?seccionPreciosCliente(x):""}
@@ -1116,23 +1121,27 @@ function formEntidad(key){
 function cablearEntidad(key){
   const E=ENT[key];
   const q=$("#f-q"); if(q) q.oninput = () => { S.f.q=q.value; pintar(); };
-  $("#ent-nuevo").onclick = () => { S.ent={ tipo:key, nuevo:true, data:{} }; S.confirmar=null; pintar(); };
+  $("#ent-nuevo").onclick = () => { S.ent={ tipo:key, nuevo:true, data:{} }; S.confirmar=null; S.rutFile=null; pintar(); };
   $$("[data-ent]").forEach(tr => tr.onclick = () => { S.ent={ tipo:key, nuevo:false, data:clone(S[E.col].find(x=>x.id===tr.dataset.ent)) }; S.confirmar=null; pintar(); window.scrollTo(0,0); });
   if(!S.ent || S.ent.tipo!==key) return;
   $$("[data-e]").forEach(el => el.oninput = () => { S.ent.data[el.dataset.e] = el.type==="number" ? n0(el.value) : el.value; });
-  $("#e-cancel").onclick = () => { S.ent=null; S.confirmar=null; pintar(); };
+  $("#e-cancel").onclick = () => { S.ent=null; S.confirmar=null; S.rutFile=null; pintar(); };
   $("#e-guardar").onclick = async () => {
     const x=S.ent.data; const nombre = key==="clientes" ? x.nombre : (x.empresa||x.conductor);
     if(!String(nombre||"").trim()){ toast(key==="clientes"?"Escribe la razón social.":"Escribe la empresa o el conductor."); return; }
     const id = x.id || uid(E.pref); const o={...x}; delete o.id; if(S.ent.nuevo) o.creado=new Date().toISOString();
     if(key==="clientes" && o.plazo!=null){ if(n0(o.plazo)>PLAZO_MAX) toast(`Plazo ajustado al máximo de ${PLAZO_MAX} días.`); o.plazo=clampPlazo(o.plazo); }
-    try{ await guardar(E.col, id, o); S.ent=null; toast(`${E.titulo} guardado.`); pintar(); }catch(e){ toast(errMsg(e)); }
+    try{ await guardar(E.col, id, o); }catch(e){ toast(errMsg(e)); return; }
+    if(key==="clientes" && S.rutFile && S.assets){
+      try{ await adjuntarRUT(id, o, S.rutFile); toast(`${E.titulo} guardado con su RUT.`); }catch(e){ toast(`${E.titulo} guardado, pero el RUT no se pudo adjuntar: ${msgSubida(e)}`); }
+    } else toast(`${E.titulo} guardado.`);
+    S.ent=null; S.rutFile=null; pintar();
   };
   const b=$("#e-borrar"); if(b) b.onclick = () => { S.confirmar="ent"; pintar(); };
   const si=$("#e-si"); if(si) si.onclick = async () => { try{ await borrar(E.col, S.ent.data.id); S.ent=null; S.confirmar=null; toast("Registro eliminado."); pintar(); }catch(e){ toast(errMsg(e)); } };
   const no=$("#e-no"); if(no) no.onclick = () => { S.confirmar=null; pintar(); };
   $$("[data-go-cred]").forEach(b => b.onclick = () => { S.ent=null; abrirEstudio(b.dataset.goCred); });
-  cablearPreciosCliente(); cablearDocsCliente();
+  cablearPreciosCliente(); cablearDocsCliente(); cablearRUT();
 }
 const vistaClientes = () => vistaEntidad("clientes"); CABLES.clientes = () => cablearEntidad("clientes");
 const vistaTransp   = () => vistaEntidad("transp");   CABLES.transp   = () => cablearEntidad("transp");
@@ -1152,9 +1161,35 @@ function vistaEmpresa(){
     <label class="f"><span>Términos y condiciones (cotizaciones)</span><textarea id="cf-terminos" data-cf="terminos">${esc(c.terminos)}</textarea></label>
     <label class="f"><span>Nota para sistemas epóxicos</span><textarea id="cf-nota" data-cf="notaEpoxicos">${esc(c.notaEpoxicos)}</textarea></label>
     <div class="row"><button class="btn btn-primary" id="cf-guardar">Guardar datos</button></div>
-  </div></section>`;
+  </div></section>
+  ${seccionCorreoOfertas()}`;
+}
+function seccionCorreoOfertas(){
+  const c=S.config.email||"info@montlac.com", g=S.gmailEstado;
+  return `<section class="card" style="margin-top:16px"><div class="card-h"><h2>Correo de ofertas</h2>
+      <span class="spacer">${g==="ok"?`<span class="pill p-ok"><i></i>Gmail conectado</span>`:g==="no"?`<span class="pill p-danger"><i></i>Gmail no conectado</span>`:g==="reauth"?`<span class="pill p-warn"><i></i>Reconectar Gmail</span>`:""}</span></div>
+    <div class="card-b stack">
+      <p style="margin:0">Las ofertas, ventas y remisiones se envían desde tu Gmail con el PDF adjunto y copia a <b>${esc(c)}</b>. Para que el cliente las reciba con la dirección de Montlac, configura una sola vez en Gmail el envío como ${esc(c)} usando el servidor de correo de Hostinger.</p>
+      <div class="row">${S.mcp?`<button class="btn btn-sm" id="gm-check">Comprobar conexión de Gmail</button>`:`<span class="hint">Esta vista no puede usar conectores. Abre la plataforma en claude.ai.</span>`}</div>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:13px">
+        <li>En claude.ai → <b>Configuración → Conectores</b>, conecta <b>Gmail</b> con tu cuenta.</li>
+        <li>En Gmail → <b>Configuración (rueda) → Ver todos los ajustes → Cuentas e importación → Enviar como → Añadir otra dirección de correo</b>. Nombre: <b>${esc(S.config.empresa||"Montlac Cap")}</b>, correo: <b>${esc(c)}</b>.</li>
+        <li>Servidor SMTP <span class="tag">smtp.hostinger.com</span>, puerto <span class="tag">465</span> con SSL. Usuario: <b>${esc(c)}</b>. Contraseña: la del buzón en Hostinger.</li>
+        <li>Gmail envía un código a ${esc(c)}. Ábrelo en el webmail de Hostinger (<b>mail.hostinger.com</b>) y confírmalo.</li>
+        <li>En «Enviar como», marca <b>${esc(c)}</b> como <b>predeterminada</b> y elige «Responder desde la misma dirección a la que se envió el mensaje».</li>
+        <li>Envía una oferta de prueba a tu propio correo y revisa con qué remitente llega.</li>
+      </ol>
+      <p class="hint" style="margin:0">Si la oferta llega con tu dirección personal, la copia a ${esc(c)} y el texto del correo le indican al cliente que responda a Montlac.</p>
+    </div></section>`;
 }
 CABLES.empresa = () => {
+  const gc=$("#gm-check"); if(gc) gc.onclick = async () => {
+    try{ const r=await S.mcp.listTools(); const g=(r?.servers||[]).find(x=>/gmail/i.test(x.server));
+      S.gmailEstado = !g ? "no" : g.authStatus==="needs_reauth" ? "reauth" : "ok";
+      toast(S.gmailEstado==="ok"?"Gmail está conectado.":S.gmailEstado==="reauth"?"Reconecta Gmail en claude.ai → Configuración → Conectores.":"Gmail no está conectado. Agrégalo en claude.ai → Configuración → Conectores.");
+    }catch(e){ S.gmailEstado="no"; toast("No se pudo comprobar la conexión de Gmail."); }
+    pintar();
+  };
   $("#cf-guardar").onclick = async () => {
     const o={...S.config}; $$("[data-cf]").forEach(el => o[el.dataset.cf] = el.type==="number" ? n0(el.value) : el.value);
     try{ await S.db.doc("config/general").set(o); toast("Datos de la empresa guardados."); }catch(e){ toast(errMsg(e)); }
@@ -1840,6 +1875,60 @@ function seccionDocsCliente(x){
         <span class="hint">Los documentos también aparecen en su estudio de crédito.</span></div>
     </div></details>`;
 }
+function rutDe(clienteId){ return (estudioDe(clienteId)?.docs||[]).filter(d=>d.tipo==="RUT").pop() || null; }
+function bloqueRUT(x){
+  const r = x.id ? rutDe(x.id) : null, f = S.rutFile;
+  return `<div class="notice ${r?"n-ok":"n-info"} stack" style="gap:10px">
+    <div class="row" style="gap:10px"><b style="font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase;font-size:12px">RUT del cliente</b>
+      ${r?`<span class="pill p-ok"><i></i>Adjunto</span> <a href="/_blob/${esc(r.id)}" target="_blank" rel="noopener">${esc(r.nombre)}</a><span class="hint">cargado ${fecha(r.cargado)}</span>`
+         :`<span class="pill p-mute"><i></i>Sin RUT</span><span class="hint">Adjunta el PDF o una foto del RUT. Claude puede leerlo y llenar la ficha.</span>`}</div>
+    <div class="row" style="gap:10px">
+      <label class="btn btn-sm" style="cursor:pointer">${r?"Reemplazar RUT":"Elegir archivo del RUT"}<input type="file" id="rut-file" accept="application/pdf,image/jpeg,image/png" hidden></label>
+      ${f?`<span class="tag">${esc(f.name)}</span>`:""}
+      ${S.assets&&f&&x.id?`<button class="btn btn-sm btn-lime" id="rut-up" ${S.subiendo?"disabled":""}>${S.subiendo?"Subiendo…":"Adjuntar RUT"}</button>`:""}
+      ${S.sample&&(f||r)?`<button class="btn btn-sm btn-primary" id="rut-leer" ${S.iaBusy?"disabled":""}>${S.iaBusy==="rut"?"Leyendo RUT…":"Leer RUT y llenar la ficha"}</button>`:""}
+      ${f&&!x.id?`<span class="hint">El RUT se adjunta al guardar el cliente.</span>`:""}
+      ${!S.assets?`<span class="hint">Solo quien puede editar el sistema guarda archivos.</span>`:""}
+    </div></div>`;
+}
+async function adjuntarRUT(clienteId, cliente, file){
+  const meta = await subirArchivo(file); meta.tipo = "RUT";
+  const c = S.clientes.find(x=>x.id===clienteId) || { id:clienteId, ...cliente };
+  const e = estudioDe(clienteId);
+  const est = e ? { ...estudioVacio(c), ...clone(e) } : estudioVacio(c);
+  ["rut","camara","decision"].forEach(k=>est[k]=est[k]||{}); est.eeff=est.eeff||{act:{},ant:{}};
+  est.docs=[...(est.docs||[]), meta]; if(!est.decision.estado) est.decision.estado="Sin estudio";
+  await guardar("estudios", clienteId, estudioParaGuardar(est));
+  return meta;
+}
+async function leerRUTenFicha(x, fuente){
+  S.iaBusy="rut"; pintar();
+  try{
+    const out = await leerArchivosClaude([fuente], `Lee este RUT de la DIAN (Colombia) y devuelve SOLO un JSON:
+{"razonSocial":"","nit":"con dígito de verificación, formato 900123456-1","direccion":"","ciudad":"","telefono":"","email":"","ciiu":"código y descripción de la actividad principal","responsabilidades":"códigos y nombres"}
+Usa null en lo que no aparezca. No inventes datos.`);
+    const map={ razonSocial:"nombre", nit:"nit", direccion:"direccion", ciudad:"ciudad", telefono:"telefono", email:"email" }; let n=0;
+    for(const [k,dst] of Object.entries(map)) if(out?.[k]){ x[dst]=String(out[k]); n++; }
+    if(out?.ciiu && !String(x.notas||"").includes("CIIU")) x.notas = [x.notas, "CIIU: "+out.ciiu].filter(Boolean).join(" · ");
+    toast(n?`Claude completó ${n} dato(s) del RUT. Revisa y presiona Guardar.`:"No se encontraron datos en el RUT.");
+  }catch(e){ toast(msgClaude(e)); }
+  S.iaBusy=null; pintar();
+}
+function cablearRUT(){
+  const x=S.ent?.data; if(!x || S.ent.tipo!=="clientes") return;
+  const fi=$("#rut-file"); if(fi) fi.onchange = () => { S.rutFile = fi.files?.[0] || null; pintar(); };
+  const up=$("#rut-up"); if(up) up.onclick = async () => {
+    S.subiendo=true; pintar();
+    try{ await adjuntarRUT(x.id, x, S.rutFile); S.rutFile=null; toast("RUT adjuntado."); }catch(e){ toast(msgSubida(e)); }
+    S.subiendo=false; pintar();
+  };
+  const le=$("#rut-leer"); if(le) le.onclick = async () => {
+    const f=S.rutFile, r=x.id?rutDe(x.id):null;
+    const fuente = f ? { buf:await f.arrayBuffer(), mime:f.type||(/\.pdf$/i.test(f.name)?"application/pdf":"image/jpeg"), nombre:f.name } : r ? { id:r.id, mime:r.mime, nombre:r.nombre } : null;
+    if(!fuente){ toast("Elige el archivo del RUT."); return; }
+    await leerRUTenFicha(x, fuente);
+  };
+}
 async function agregarDocCliente(clienteId, meta){
   const c=S.clientes.find(x=>x.id===clienteId); const e=estudioDe(clienteId);
   const est = e ? { ...estudioVacio(c), ...clone(e) } : estudioVacio(c);
@@ -2122,21 +2211,25 @@ function cablearRecepcion(d){
 /* --------------------------------------------------------------- correo (Gmail del usuario) */
 function bloqueCorreo(tipo, d){
   if(!S.correo) return "";
-  return `<section class="card" style="margin-bottom:14px"><div class="card-h"><h2>Enviar por correo</h2><span class="hint spacer">Se envía desde tu Gmail con el PDF adjunto</span></div><div class="card-b stack">
+  return `<section class="card" style="margin-bottom:14px"><div class="card-h"><h2>${tipo==="cot"?"Enviar oferta":"Enviar por correo"}</h2><span class="hint spacer">Sale desde tu Gmail con el PDF adjunto${S.config.email?` · copia a ${esc(S.config.email)}`:""}</span></div><div class="card-b stack">
     <div class="g3"><label class="f"><span>Para</span><input type="email" id="co-a" value="${esc(S.correo.a)}" placeholder="cliente@empresa.com"></label>
       <label class="f"><span>Copia (opcional)</span><input type="email" id="co-cc" value="${esc(S.correo.cc)}"></label>
       <label class="f"><span>Asunto</span><input type="text" id="co-as" value="${esc(S.correo.asunto ?? asuntoCorreo(tipo,d))}"></label></div>
+    <label class="f"><span>Mensaje para el cliente (opcional)</span><textarea id="co-nota" placeholder="Ej. Según lo conversado, le comparto la oferta para la obra…">${esc(S.correo.nota||"")}</textarea></label>
+    ${!d.cliente?.email&&tipo!=="oc"?`<p class="hint" style="margin:0">Este cliente no tiene correo en su ficha. Escríbelo arriba; para guardarlo, edita el cliente.</p>`:""}
     <div class="row"><button class="btn btn-primary" id="co-env" ${S.enviando?"disabled":""}>${S.enviando?"Enviando…":"Enviar"}</button><button class="btn" id="co-cancel">Cancelar</button></div>
   </div></section>`;
 }
 function asuntoCorreo(tipo, d){
   const emp=S.config.empresa||"Montlac Cap";
   if(tipo==="rem" && d.recepcion?.firma) return `${emp} · Constancia de recepción de mercancía ${d.numero}`;
+  if(tipo==="cot") return `Oferta comercial ${d.numero} · ${emp}${d.cliente?.nombre?" · "+d.cliente.nombre:""}`;
   return `${emp} · ${TIPOS[tipo].titulo} ${d.numero}`;
 }
 function cablearCorreo(tipo, d){
   const env=$("#co-env"); if(!env) return;
   $("#co-a").oninput = e => S.correo.a=e.target.value; $("#co-cc").oninput = e => S.correo.cc=e.target.value; $("#co-as").oninput = e => S.correo.asunto=e.target.value;
+  const nt=$("#co-nota"); if(nt) nt.oninput = e => S.correo.nota=e.target.value;
   $("#co-cancel").onclick = () => { S.correo=null; pintar(); };
   env.onclick = async () => { const ok = await enviarCorreo(tipo, d, S.correo.a, S.correo.cc, S.correo.asunto); if(ok){ S.correo=null; pintar(); } };
 }
@@ -2152,10 +2245,22 @@ function htmlCorreo(tipo, d){
       <tr><td style="color:#6c6c84">Unidades</td><td>${fmtN(r.items.reduce((s,i)=>s+n0(i.recibida),0))} recibidas de ${fmtN(d.items.reduce((s,i)=>s+n0(i.cantidad),0))} despachadas</td></tr>
       <tr><td style="color:#6c6c84">Código de verificación</td><td style="font-family:monospace">${esc(String(r.hash).slice(0,16).toUpperCase())}</td></tr></table>
       <p>La firma de quien recibe va en el PDF adjunto.</p>`;
+  } else if(tipo==="cot"){
+    const t=totales(d), td='style="padding:6px 8px;border-bottom:1px solid #EBEDF2"', tdr='style="padding:6px 8px;border-bottom:1px solid #EBEDF2;text-align:right;white-space:nowrap"';
+    cuerpo = `<p>Con gusto le compartimos nuestra oferta comercial <b>${esc(d.numero)}</b>, válida hasta el <b>${esc(fecha(sumarDias(d.fecha,d.validez)))}</b>.</p>
+      <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 4px">
+        <tr style="background:#3B3B5A;color:#fff"><td style="padding:7px 8px">Producto</td><td style="padding:7px 8px;text-align:right">Cant.</td><td style="padding:7px 8px;text-align:right">Total</td></tr>
+        ${d.items.map(it=>`<tr><td ${td}>${esc(it.descripcion)} · ${esc(it.presentacion)}</td><td ${tdr}>${fmtN(it.cantidad)}</td><td ${tdr}>${esc(fmt$(n0(it.cantidad)*n0(it.precio)*(1-n0(it.desc)/100)))}</td></tr>`).join("")}
+        <tr><td ${td} colspan="2">Subtotal antes de IVA</td><td ${tdr}>${esc(fmt$(t.base))}</td></tr>
+        <tr><td ${td} colspan="2">IVA ${fmtN(t.ivaPct)}%</td><td ${tdr}>${esc(fmt$(t.iva))}</td></tr>
+        <tr><td style="padding:8px;font-weight:700" colspan="2">Total</td><td style="padding:8px;font-weight:700;text-align:right">${esc(fmt$(t.total))}</td></tr></table>
+      <p style="font-size:12.5px;color:#45455F">${esc(S.config.terminos||"")}</p>
+      <p>El detalle completo va en el PDF adjunto. Para confirmar su pedido responda este correo${S.config.email?` o escríbanos a <b>${esc(S.config.email)}</b>`:""}${S.config.telefono?` · ${esc(S.config.telefono)}`:""}.</p>`;
   } else {
     const t=totales(d);
     cuerpo = `<p>Adjuntamos ${tipo==="oc"?"nuestra":"la"} ${esc(TIPOS[tipo].titulo.toLowerCase())} <b>${esc(d.numero)}</b> del ${esc(fecha(d.fecha))}${tipo!=="rem"?` por un total de <b>${esc(fmt$(t.total))}</b> (IVA incluido)`:""}.</p>`;
   }
+  if(S.correo?.nota) cuerpo = `<p>${esc(S.correo.nota).replace(/\n/g,"<br>")}</p>` + cuerpo;
   const ff = "Montserrat,Arial,sans-serif";
   return `<div style="font-family:'Open Sans',Arial,sans-serif;color:#25253D;max-width:580px;font-size:14px;line-height:1.6">
     <div style="height:5px;background:#3B3B5A;background-image:linear-gradient(45deg,#3B3B5A 0%,#03FFFF 52%,#54EE23 100%)"></div>
@@ -2190,7 +2295,9 @@ async function enviarCorreo(tipo, d, a, cc, asunto){
     try{ const actual=S[TIPOS[tipo].col].find(x=>x.id===d.id);
       // La copia de la base puede no traer aún la firma recién guardada: se usa la más reciente.
       const base = actual && (actual.recepcion?.hash||"")===(d.recepcion?.hash||"") ? actual : d;
-      await guardar(TIPOS[tipo].col, d.id, limpiar({ ...base, envios })); }catch(_){}
+      const estado = tipo==="cot" && base.estado==="Borrador" ? { estado:"Enviada" } : {};
+      if(estado.estado) d.estado="Enviada";
+      await guardar(TIPOS[tipo].col, d.id, limpiar({ ...base, envios, ...estado })); }catch(_){}
     toast(`Correo enviado a ${para.join(", ")}.`); S.enviando=false; pintar(); return true;
   }catch(e){
     S.enviando=false; pintar();
