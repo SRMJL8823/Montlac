@@ -123,7 +123,7 @@ export const servidor = http.createServer(async (req, res) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
-  servidor.listen(config.puerto, () => {
+  servidor.listen(config.puerto, config.host, () => {
     console.log(`Agentes Montlac en el puerto ${config.puerto}`);
     for (const c of Object.values(canales)) console.log(`  ${c.id}: ${c.activo() ? "configurado" : "sin configurar"}`);
     if (!process.env.ANTHROPIC_API_KEY) console.warn("  Falta ANTHROPIC_API_KEY: el agente no podrá responder.");

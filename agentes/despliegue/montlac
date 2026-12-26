@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Comandos para administrar los agentes en el servidor.
+set -euo pipefail
+export PATH=/opt/node/bin:$PATH
+APP=/opt/montlac/agentes; DATOS=/var/lib/montlac; ENTORNO=$DATOS/.env
+[ "$(id -u)" = 0 ] || { echo "Ejecútalo como root."; exit 1; }
+leer() { sed -n "s/^$1='\(.*\)'\$/\1/p" "$ENTORNO" | tail -1; }
+guardar() { sed -i "/^$1=/d" "$ENTORNO"; echo "$1='$2'" >> "$ENTORNO"; }
+como_montlac() { (cd "$APP" && runuser -u montlac -- "$@"); }
+pedir() { # nombre, descripción
+  local v estado="sin definir"; [ -n "$(leer "$1")" ] && estado="ya guardado"
+  read -rsp "$2 [$estado]: " v; echo; v="${v//[$' \t\r\n']/}"
+  case "$v" in "") ;; *\'*) echo "  No se guardó: contiene una comilla.";; *) guardar "$1" "$v"; echo "  Guardado.";; esac
+}
+case "${1:-}" in
+  configurar)
+    echo "Pega cada valor y pulsa Enter. No se ve en pantalla. Enter vacío deja lo que había."
+    case "${2:-anthropic}" in
+      anthropic) pedir ANTHROPIC_API_KEY "Clave de API de Anthropic";;
+      whatsapp) pedir WHATSAPP_TOKEN "Token permanente"; pedir WHATSAPP_PHONE_ID "Identificador del número"; pedir WHATSAPP_APP_SECRET "Clave secreta de la app";;
+      instagram) pedir INSTAGRAM_TOKEN "Token de Instagram"; pedir INSTAGRAM_CUENTA_ID "ID de la cuenta"; pedir INSTAGRAM_APP_SECRET "Clave secreta de la app de Instagram";;
+      tiktok) for k in CLIENT_ID CLIENT_SECRET BUSINESS_ID ACCESS_TOKEN REFRESH_TOKEN; do pedir "TIKTOK_$k" "TikTok $k"; done;;
+      *) echo "Opciones: anthropic, whatsapp, instagram, tiktok"; exit 1;;
+    esac
+    systemctl restart montlac; sleep 2; exec "$0" estado;;
+  acceso)
+    echo "Panel:    $(leer URL_PUBLICA)"; echo "Usuario:  $(leer PANEL_USUARIO)"; echo "Clave:    $(leer PANEL_CLAVE)"
+    echo "Token de verificación para Meta: $(leer META_VERIFY_TOKEN)";;
+  conocimiento) "${EDITOR:-nano}" "$DATOS/conocimiento.md";;
+  estado)
+    systemctl is-active montlac || true
+    if [ -n "$(leer ANTHROPIC_API_KEY)" ]; then echo "  IA: clave guardada"; else echo "  IA: falta la clave"; fi
+    for c in WHATSAPP_TOKEN INSTAGRAM_TOKEN TIKTOK_CLIENT_SECRET; do if [ -n "$(leer $c)" ]; then echo "  ${c%%_*}: guardado"; else echo "  ${c%%_*}: sin configurar"; fi; done
+    curl -fsS -o /dev/null "$(leer URL_PUBLICA)/salud" && echo "  Web segura: funciona" || echo "  Web segura: aún no responde";;
+  registro) journalctl -u montlac -n "${2:-60}" --no-pager;;
+  copia)
+    F="$DATOS/copias/montlac-$(date +%F).db"; rm -f "$F"
+    [ -f "$DATOS/montlac.db" ] || exit 0
+    como_montlac /opt/node/bin/node --no-warnings -e 'const {DatabaseSync}=require("node:sqlite");new DatabaseSync(process.argv[1]).prepare("VACUUM INTO ?").run(process.argv[2])' "$DATOS/montlac.db" "$F"
+    find "$DATOS/copias" -name 'montlac-*.db' -mtime +14 -delete; echo "Copia: $F";;
+  actualizar) U="$(leer URL_PUBLICA)"; T=$(mktemp); cp "$APP/despliegue/instalar.sh" "$T"; exec bash "$T" "${U#https://}";;
+  *) echo "Uso: montlac configurar [anthropic|whatsapp|instagram|tiktok] | acceso | conocimiento | estado | registro | copia | actualizar";;
+esac

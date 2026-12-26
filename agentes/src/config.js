@@ -6,6 +6,7 @@ const e = process.env;
 
 export const config = {
   puerto: Number(e.PORT) || 3000,
+  host: e.HOST || "0.0.0.0",
   datosDir: path.resolve(RAIZ, e.DATOS_DIR || "datos"),
   urlPublica: (e.URL_PUBLICA || "").replace(/\/+$/, ""),
   zona: "America/Bogota",
