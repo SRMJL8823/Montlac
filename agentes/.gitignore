@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Precios, clientes y conversaciones: nunca al repositorio (es público)
+datos/

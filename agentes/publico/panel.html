@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agentes Montlac</title>
+<style>
+:root{--azul:#3B3B5A;--tinta:#25253D;--gris:#6A6B82;--niebla:#F2F4F7;--linea:#DEE1E8;--cian:#03FFFF;--verde:#54EE23;--rojo:#B3261E}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;font:15px/1.45 "Open Sans",system-ui,sans-serif;color:var(--tinta);background:var(--niebla)}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.25}h2{font-size:18px}h3{font-size:15px}
+header{background:var(--azul);color:#fff;display:flex;align-items:center;gap:24px;padding:0 20px;border-bottom:3px solid var(--cian)}
+header img{height:26px;margin:14px 0}nav{display:flex;gap:4px;overflow-x:auto;align-self:stretch}
+nav button{background:none;border:0;border-radius:0;color:#D5D6E4;padding:0 14px;min-height:54px;white-space:nowrap}
+nav button[aria-current=page]{color:#fff;box-shadow:inset 0 -4px var(--verde)}nav button:hover{color:#fff;background:#ffffff14}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--linea);background:#fff;border-radius:6px;padding:8px 14px;min-height:38px}
+button:hover{border-color:var(--azul)}button:disabled{opacity:.5;cursor:default}
+button.principal{background:var(--azul);border-color:var(--azul);color:#fff}button.principal:hover{background:var(--tinta)}
+:focus-visible{outline:3px solid #2A7DE1;outline-offset:1px}
+input,select,textarea{border:1px solid #B9BDCB;border-radius:6px;padding:7px 10px;background:#fff;width:100%}
+main{flex:1;min-height:0;overflow:auto}
+.pagina{max-width:1180px;margin:0 auto;padding:24px 20px 48px}.tenue{color:var(--gris)}.chico{font-size:13px}
+.aviso{background:#FFF6DB;border-bottom:1px solid #EBD48A;padding:9px 20px}
+.cuenta{background:var(--verde);color:var(--tinta);border-radius:9px;padding:0 7px;font-size:12px;font-weight:700;margin-left:6px}
+.etq{display:inline-block;border-radius:4px;padding:1px 7px;font-size:12px;background:#E4E6F0;white-space:nowrap}
+.etq.espera{background:#FFE7B0}.etq.bien{background:#D3F8C6}.etq.mal{background:#F9D9D6}
+.chat{display:grid;grid-template-columns:320px minmax(0,1fr) 300px;height:100%;background:#fff}
+.lista{border-right:1px solid var(--linea);overflow:auto}
+.lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:12px 16px}
+.lista button:hover{background:var(--niebla)}.lista button[aria-current=true]{background:#E9EAF3}
+.fila{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.corta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hilo{display:flex;flex-direction:column;min-height:0;min-width:0}
+.barra{padding:12px 18px;border-bottom:1px solid var(--linea);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.msgs{flex:1;overflow:auto;padding:18px;background:var(--niebla);display:flex;flex-direction:column;gap:8px}
+.m{max-width:min(76%,560px);padding:8px 12px;border-radius:8px;background:#fff;border:1px solid var(--linea);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+.m.agente,.m.humano{align-self:flex-end;background:var(--azul);color:#fff;border-color:var(--azul)}.m.humano{background:#1E6B4A;border-color:#1E6B4A}
+.m.fallido{background:#fff;color:var(--rojo);border-color:var(--rojo)}.m small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+.escribir{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--linea)}.escribir textarea{resize:none;height:62px}
+.ficha{border-left:1px solid var(--linea);overflow:auto;padding:16px}.ficha label{display:block;margin-top:9px;font-size:13px;color:var(--gris)}.ficha label>*{color:var(--tinta);font-size:14px}
+.vacio{padding:48px 20px;text-align:center;color:var(--gris)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:16px 18px;margin-top:12px}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px}th{font-size:13px;color:var(--gris);font-weight:600;text-align:left}th,td{padding:6px 8px 6px 0;border-bottom:1px solid var(--linea)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td input{min-width:80px}td .num{text-align:right}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.etapas{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;overflow-x:auto;margin-top:14px;align-items:start}
+.etapas .caja{margin-top:8px;padding:10px 12px;width:100%;text-align:left;display:block}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:6px;max-width:90vw}#toast.mal{background:var(--rojo)}
+.volver,.ver-ficha{display:none}
+@media(max-width:1050px){.chat{grid-template-columns:280px minmax(0,1fr)}.ver-ficha{display:inline-block}.ficha{display:none}.chat.con-ficha .ficha{display:block;position:fixed;inset:0 0 0 auto;width:min(340px,100vw);background:#fff;z-index:2;box-shadow:-4px 0 20px #25253d33}}
+@media(max-width:720px){header{flex-wrap:wrap;gap:0 16px;padding:0 12px}header img{height:20px;margin:10px 0 2px}nav{width:100%}nav button{min-height:46px;padding:0 10px}
+.chat{grid-template-columns:minmax(0,1fr)}.chat.abierto .lista,.chat:not(.abierto) .hilo{display:none}.volver{display:inline-block}.pagina{padding:16px 12px 40px}}
+</style></head><body>
+<header><img src="/logo.png" alt="Montlac"><nav id="nav" aria-label="Secciones"></nav></header>
+<div id="aviso" class="aviso chico" hidden></div><main id="main"></main><div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const pesos=v=>"$ "+new Intl.NumberFormat("es-CO",{maximumFractionDigits:0}).format(Math.round(v||0));
+const cuando=s=>s?new Date(s).toLocaleString("es-CO",{timeZone:"America/Bogota",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+const CANAL={whatsapp:"WhatsApp",instagram:"Instagram",tiktok:"TikTok"},VISTAS={chats:"Conversaciones",cots:"Cotizaciones",pros:"Prospectos",tareas:"Tareas",datos:"Catálogo y datos"};
+const NOMBRE={cliente:"",agente:"Agente",humano:"Asesor"};
+let D=null,vista="chats",abierta=null,hilo=null,editando=null,fichaVisible=false,firma="";
+let tt;function avisar(t,mal){const e=$("#toast");e.textContent=t;e.className=mal?"mal":"";e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,mal?7000:3000)}
+async function pedir(ruta,cuerpo){const r=await fetch("/api/"+ruta,cuerpo?{method:"POST",headers:{"Content-Type":"application/json","X-Montlac":"panel"},body:JSON.stringify(cuerpo)}:{});const d=await r.json();if(!r.ok)throw new Error(d.error||"No se pudo completar.");return d}
+async function hacer(b,ruta,cuerpo,ok){if(b)b.disabled=true;try{const r=await pedir(ruta,cuerpo);if(ok)avisar(ok);await cargar(true);return r||true}catch(e){avisar(e.message,true);await cargar(true).catch(()=>{});return null}finally{if(b)b.disabled=false}}
+const nombre=c=>{const p=D.prospectos.find(x=>x.id===c.prospecto)||{};return p.empresa||p.nombre||c.nombre||c.telefono||"Sin nombre"};
+const total=c=>c.items.reduce((s,i)=>s+i.cantidad*i.precio*(1-(i.desc||0)/100),0);
+const ivaDe=c=>c.ivaPct??19;
+async function cargar(forzar){
+  D=await pedir("datos");if(abierta&&vista==="chats")hilo=await pedir("conversacion/"+abierta);
+  const f=JSON.stringify([D,hilo]);if(!forzar&&f===firma)return;firma=f;
+  // No se redibuja debajo de alguien que está escribiendo.
+  const a=document.activeElement;if(!forzar&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$("#main").contains(a)&&vista!=="chats")return;
+  pintar();
+}
+function pintar(){
+  const n={chats:D.conversaciones.filter(c=>c.modo==="humano"&&pendiente(c)).length,cots:D.cotizaciones.filter(c=>c.estado==="Borrador").length,tareas:D.tareas.filter(t=>!t.hecha).length};
+  $("#nav").innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}" ${k===vista?'aria-current="page"':""}>${v}${n[k]?`<span class="cuenta">${n[k]}</span>`:""}</button>`).join("");
+  const falta=Object.entries(D.canales).filter(([,c])=>!c.activo).map(([k])=>CANAL[k]),av=[];
+  if(!D.productos)av.push("El catálogo está vacío: impórtalo en Catálogo y datos.");if(falta.length)av.push("Sin conectar: "+falta.join(", ")+".");
+  $("#aviso").hidden=!av.length;$("#aviso").textContent=av.join(" ");
+  ({chats,cots,pros,tareas,datos})[vista]();
+}
+const pendiente=c=>c.ultimo_cliente&&D.tareas.some(t=>t.conv===c.id&&!t.hecha);
+function chats(){
+  const b=$("#texto"),txt=b?.value||"",foco=document.activeElement?.id,sel=b?[b.selectionStart,b.selectionEnd]:null,ms=$(".msgs"),abajo=!ms||ms.scrollHeight-ms.scrollTop-ms.clientHeight<60,top=ms?.scrollTop,lt=$(".lista")?.scrollTop;
+  const enFicha=document.activeElement?.closest?.(".ficha");
+  const L=D.conversaciones.map(c=>`<button data-c="${c.id}" aria-current="${c.id===abierta}"><div class="fila"><b class="corta">${esc(nombre(c))}</b><span class="chico tenue">${cuando(c.ultimo)}</span></div><div class="corta chico tenue">${esc(c.texto)}</div><div class="fila" style="justify-content:flex-start;margin-top:4px"><span class="etq">${CANAL[c.canal]||esc(c.canal)}</span>${c.modo==="humano"?`<span class="etq ${pendiente(c)?"espera":""}">Con asesor</span>`:""}</div></button>`).join("");
+  let H=`<div class="vacio">Elige una conversación.</div>`,F="";
+  const c=abierta&&hilo?.conversacion;
+  if(c){
+    const p=D.prospectos.find(x=>x.id===c.prospecto)||{},hum=c.modo==="humano",v=D.canales[c.canal],cerrada=v&&(Date.now()-Date.parse(c.ultimo_cliente))/36e5>=v.ventanaHoras;
+    H=`<div class="barra"><div><button class="volver" data-a="volver">Volver</button> <h2 style="display:inline">${esc(nombre(c))}</h2><div class="chico tenue">${CANAL[c.canal]||""} ${esc(c.telefono)} · ${hum?"La atiende un asesor. El agente no responde.":"La atiende el agente."}</div></div><div class="acciones" style="margin:0"><button class="ver-ficha" data-a="ficha">Ver ficha</button><button data-a="modo" class="${hum?"":"principal"}">${hum?"Devolver al agente":"Tomar conversación"}</button></div></div>
+    <div class="msgs">${hilo.mensajes.map(m=>`<div class="m ${m.autor} ${m.estado==="fallido"?"fallido":""}">${esc(m.texto)}<small>${[NOMBRE[m.autor],cuando(m.creado),m.estado==="fallido"?"No se entregó":""].filter(Boolean).join(" · ")}</small></div>`).join("")}</div>
+    ${cerrada?`<div class="escribir tenue chico">Pasaron más de ${v.ventanaHoras} horas desde su último mensaje y ${CANAL[c.canal]} no permite responder hasta que vuelva a escribir.</div>`:`<form class="escribir" id="f-enviar"><textarea id="texto" aria-label="Mensaje" placeholder="${hum?"Escribe tu respuesta":"Si escribes, tomas la conversación"}"></textarea><button class="principal">Enviar</button></form>`}`;
+    const campo=(k,t)=>`<label>${t}<input name="${k}" value="${esc(p[k])}"></label>`;
+    F=`<form id="f-pros" data-id="${esc(p.id)}"><div class="fila"><h3>Ficha del prospecto</h3><button type="button" class="ver-ficha" data-a="ficha">Cerrar</button></div><p class="chico">${esc(p.resumen)||'<span class="tenue">El agente la completa cuando termina la conversación.</span>'}</p>${p.temperatura?`<span class="etq ${p.temperatura==="caliente"?"espera":""}">${esc(p.temperatura)}</span>`:""}
+    <label>Etapa<select name="etapa">${D.etapas.map(e=>`<option ${e===p.etapa?"selected":""}>${e}</option>`).join("")}</select></label>${campo("nombre","Nombre")}${campo("empresa","Empresa")}${campo("nit","NIT o cédula")}${campo("telefono","Teléfono")}${campo("email","Correo")}${campo("ciudad","Ciudad")}<div class="acciones"><button class="principal">Guardar ficha</button></div></form>`;
+  }
+  if(enFicha&&$(".msgs")){$(".hilo").innerHTML=H;$(".lista").innerHTML=L}
+  else $("#main").innerHTML=D.conversaciones.length?`<div class="chat ${abierta?"abierto":""} ${fichaVisible?"con-ficha":""}"><div class="lista">${L}</div><section class="hilo">${H}</section>${F?`<aside class="ficha">${F}</aside>`:`<aside class="ficha"></aside>`}</div>`:`<div class="vacio"><h2>Todavía no hay conversaciones</h2><p>Aparecerán aquí cuando un cliente escriba por un canal conectado.</p></div>`;
+  const n=$("#texto");if(n){n.value=txt;if(foco==="texto"){n.focus();n.setSelectionRange(...sel)}}
+  const m2=$(".msgs");if(m2)m2.scrollTop=abajo?m2.scrollHeight:top;if(lt&&$(".lista"))$(".lista").scrollTop=lt;
+}
+function cots(){
+  const orden={Borrador:0,Aprobada:1,Enviada:2,Perdida:3},L=[...D.cotizaciones].sort((a,b)=>orden[a.estado]-orden[b.estado]||b.numero.localeCompare(a.numero));
+  const E={Borrador:["Por revisar","espera"],Enviada:["Enviada",""],Aprobada:["Aceptada por el cliente","bien"],Perdida:["Descartada","mal"]};
+  $("#main").innerHTML=`<div class="pagina"><h2>Cotizaciones</h2><p class="tenue">${D.modoCotizacion==="automatica"?"El agente envía solo las que están dentro del tope; las demás esperan tu revisión.":"El agente las prepara y tú las envías."}</p>${L.map(c=>{
+    const ed=editando===c.id,t=total(c),b=c.estado==="Borrador";
+    return `<article class="caja" data-q="${esc(c.id)}"><div class="fila"><h3>${esc(c.numero)} · ${esc(c.cliente.nombre)}</h3><span class="etq ${E[c.estado]?.[1]||""}">${E[c.estado]?.[0]||esc(c.estado)}</span></div><div class="chico tenue">${CANAL[c.origen]||""} · ${esc(c.fecha)} · ${esc(c.formaPago||"")}${c.cliente.ciudad?" · "+esc(c.cliente.ciudad):""}</div>
+    <div class="tabla"><table><thead><tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Precio sin IVA</th><th class="num">Desc. %</th><th class="num">Total</th></tr></thead><tbody>${c.items.map((i,k)=>`<tr data-i="${k}"><td>${esc(i.descripcion)}<div class="chico tenue">${esc(i.presentacion)}</div></td>${["cantidad","precio","desc"].map(f=>`<td class="num">${ed?`<input class="num" type="number" min="0" step="any" aria-label="${f}" data-f="${f}" value="${i[f]||0}">`:f==="precio"?pesos(i[f]):i[f]||0}</td>`).join("")}<td class="num">${pesos(i.cantidad*i.precio*(1-(i.desc||0)/100))}</td></tr>`).join("")}</tbody></table></div>
+    <div class="fila" style="margin-top:10px"><span class="chico tenue">${esc(c.observaciones)}</span><b class="num">Total ${pesos(t*(1+ivaDe(c)/100))} con IVA</b></div>
+    <div class="acciones">${ed?`<button class="principal" data-a="guardar">Guardar cambios</button><button data-a="cancelar">Cancelar</button>`:`${b?`<button class="principal" data-a="enviar-cot">Enviar al cliente</button><button data-a="editar">Editar</button>`:""}<button data-a="pdf">Ver PDF</button><button data-a="ver-chat" data-conv="${c.conv}">Ver conversación</button>${b||c.estado==="Enviada"?`<button data-a="descartar">Descartar</button>`:""}`}</div></article>`}).join("")||`<div class="vacio">Aún no hay cotizaciones.</div>`}</div>`;
+}
+function pros(){
+  const conv=p=>D.conversaciones.find(c=>c.prospecto===p.id);
+  $("#main").innerHTML=`<div class="pagina" style="max-width:1400px"><h2>Prospectos</h2><p class="tenue">Abre uno para ver la conversación y cambiar su etapa.</p><div class="etapas">${D.etapas.map(e=>{const L=D.prospectos.filter(p=>p.etapa===e);return `<section><h3>${e} <span class="tenue">${L.length}</span></h3>${L.map(p=>`<button class="caja" data-a="ver-chat" data-conv="${conv(p)?.id||""}"><b>${esc(p.empresa||p.nombre||p.telefono||"Sin nombre")}</b><div class="chico tenue">${[CANAL[p.canal],p.ciudad].filter(Boolean).map(esc).join(" · ")}</div><div class="chico">${esc(p.proyecto)}</div>${p.temperatura?`<span class="etq ${p.temperatura==="caliente"?"espera":""}">${esc(p.temperatura)}</span>`:""}</button>`).join("")}</section>`}).join("")}</div></div>`;
+}
+function tareas(){
+  const L=D.tareas.filter(t=>!t.hecha).sort((a,b)=>b.urgente-a.urgente||a.vence.localeCompare(b.vence));
+  $("#main").innerHTML=`<div class="pagina"><h2>Tareas</h2>${L.map(t=>`<article class="caja"><div class="fila"><h3>${esc(t.titulo)}</h3><span class="etq ${t.vence<=D.hoy?"espera":""}">${t.vence<D.hoy?"Atrasada":t.vence===D.hoy?"Hoy":esc(t.vence)}</span></div><div class="tenue">${esc(t.detalle)}</div><div class="acciones"><button class="principal" data-a="hecha" data-t="${esc(t.id)}">Marcar hecha</button>${t.conv?`<button data-a="ver-chat" data-conv="${t.conv}">Ver conversación</button>`:""}</div></article>`).join("")||`<div class="vacio">No hay tareas pendientes.</div>`}</div>`;
+}
+function datos(){
+  $("#main").innerHTML=`<div class="pagina"><h2>Catálogo y datos</h2><div class="caja"><h3>Importar</h3><p>Hay ${D.productos} productos activos. Sube productos, clientes o configuración en .json o .jsonl. Los que tengan el mismo id se actualizan. Los costos no se guardan aquí.</p><input type="file" id="archivo" aria-label="Archivo" accept=".json,.jsonl"></div>
+  <div class="caja"><h3>Exportar</h3><p>Descarga cotizaciones, prospectos y tareas.</p><button data-a="exportar">Descargar JSON</button></div><div class="caja"><h3>Canales</h3>${Object.entries(D.canales).map(([k,c])=>`<p>${CANAL[k]} <span class="etq ${c.activo?"bien":""}">${c.activo?"Configurado":"Sin configurar"}</span></p>`).join("")}</div></div>`;
+}
+async function abrirChat(id){abierta=Number(id);fichaVisible=false;vista="chats";hilo=null;$("#main").innerHTML="";await cargar(true)}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,q=b.closest("[data-q]")?.dataset.q;
+  if(b.dataset.v){vista=b.dataset.v;editando=null;$("#main").innerHTML="";return cargar(true).catch(x=>avisar(x.message,true))}
+  if(b.dataset.c)return abrirChat(b.dataset.c);
+  if(a==="volver"){abierta=null;hilo=null;return pintar()}
+  if(a==="ficha"){fichaVisible=!fichaVisible;return void $(".chat").classList.toggle("con-ficha",fichaVisible)}
+  if(a==="modo")return hacer(b,`conversacion/${abierta}/modo`,{modo:hilo.conversacion.modo==="humano"?"agente":"humano"});
+  if(a==="ver-chat"&&b.dataset.conv)return abrirChat(b.dataset.conv);
+  if(a==="editar"){editando=q;return cots()}if(a==="cancelar"){editando=null;return cots()}
+  if(a==="guardar"){const c=D.cotizaciones.find(x=>x.id===q),items=c.items.map((i,k)=>{const r={...i};b.closest("article").querySelectorAll(`[data-i="${k}"] [data-f]`).forEach(x=>r[x.dataset.f]=Number(x.value));return r});if(await hacer(b,`cotizacion/${q}/editar`,{items},"Cambios guardados")){editando=null;cots()}return}
+  if(a==="enviar-cot")return hacer(b,`cotizacion/${q}/enviar`,{},"Cotización enviada");
+  if(a==="descartar"){if(confirm("¿Descartar esta cotización?"))hacer(b,`cotizacion/${q}/descartar`,{},"Cotización descartada");return}
+  if(a==="pdf")return void open(`/api/cotizacion/${q}/pdf`,"_blank","noopener");
+  if(a==="hecha")return hacer(b,`tarea/${b.dataset.t}`,{hecha:true},"Tarea hecha");
+  if(a==="exportar")location.href="/api/exportar";
+});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button.principal");
+  if(f.id==="f-enviar"){const t=$("#texto").value.trim();if(!t)return;if(await hacer(b,`conversacion/${abierta}/enviar`,{texto:t})){$("#texto").value=""}}
+  if(f.id==="f-pros"){b.focus();hacer(b,`prospecto/${f.dataset.id}`,Object.fromEntries(new FormData(f)),"Ficha guardada")}});
+document.addEventListener("keydown",e=>{if(e.target.id==="texto"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.target.form.requestSubmit()}});
+document.addEventListener("change",async e=>{if(e.target.id!=="archivo"||!e.target.files[0])return;const f=e.target.files[0],r=await hacer(null,"importar",{nombre:f.name,texto:await f.text()});if(r)avisar("Importado: "+Object.entries(r).map(([k,n])=>`${n} ${k}`).join(", "))});
+cargar(true).catch(e=>avisar(e.message,true));setInterval(()=>{if(!document.hidden)cargar().catch(()=>{})},4000);
+</script></body></html>
