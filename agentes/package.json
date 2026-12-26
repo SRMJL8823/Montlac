@@ -1,0 +1,19 @@
+{
+  "name": "montlac-agentes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentes de Montlac: atención en WhatsApp, Instagram y TikTok, cotización y CRM",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor.js",
+    "importar": "node --env-file-if-exists=.env src/importar.js",
+    "chat": "node --env-file-if-exists=.env src/chat.js",
+    "test": "node --test pruebas/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "pdfkit": "^0.21.0",
+    "zod": "^4.6.7"
+  }
+}
