@@ -40,7 +40,7 @@ function htmlCorreo(tipo, d){
     cuerpo = `<p>Con gusto le compartimos nuestra oferta comercial <b>${esc(d.numero)}</b>, válida hasta el <b>${esc(fecha(sumarDias(d.fecha,d.validez)))}</b>.</p>
       <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 4px">
         <tr style="background:#3B3B5A;color:#fff"><td style="padding:7px 8px">Producto</td><td style="padding:7px 8px;text-align:right">Cant.</td><td style="padding:7px 8px;text-align:right">Total</td></tr>
-        ${d.items.map(it=>`<tr><td ${td}>${esc(it.descripcion)} · ${esc(it.presentacion)}</td><td ${tdr}>${fmtN(it.cantidad)}</td><td ${tdr}>${esc(fmt$(n0(it.cantidad)*n0(it.precio)*(1-n0(it.desc)/100)))}</td></tr>`).join("")}
+        ${d.items.map(it=>`<tr><td ${td}>${esc(it.descripcion)} · ${esc(it.presentacion)}</td><td ${tdr}>${fmtQ(it.cantidad)}</td><td ${tdr}>${esc(fmt$(n0(it.cantidad)*n0(it.precio)*(1-n0(it.desc)/100)))}</td></tr>`).join("")}
         <tr><td ${td} colspan="2">Subtotal antes de IVA</td><td ${tdr}>${esc(fmt$(t.base))}</td></tr>
         <tr><td ${td} colspan="2">IVA ${fmtN(t.ivaPct)}%</td><td ${tdr}>${esc(fmt$(t.iva))}</td></tr>
         <tr><td style="padding:8px;font-weight:700" colspan="2">Total</td><td style="padding:8px;font-weight:700;text-align:right">${esc(fmt$(t.total))}</td></tr></table>

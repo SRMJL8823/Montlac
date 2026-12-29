@@ -85,8 +85,8 @@ async function construirPDF(tipo, doc){
   const rec = tipo==="rem" ? doc.recepcion : null;
   if(rec) head[0].push("Recibido");
   const body = doc.items.map((it,i)=> conPrecio
-    ? [i+1, it.descripcion, it.presentacion, fmtN(it.cantidad), fmt$(it.precio), it.desc?fmtN(it.desc,1)+"%":"—", fmt$(n0(it.cantidad)*n0(it.precio)*(1-n0(it.desc)/100))]
-    : [i+1, it.descripcion, it.presentacion, it.rendimiento||"—", fmtN(it.cantidad), ...(rec?[(()=>{ const x=rec.items?.find(r=>r.i===i); return x?fmtN(x.recibida)+(x.novedad?" · "+x.novedad:""):"—"; })()]:[])]);
+    ? [i+1, it.descripcion, it.presentacion, fmtQ(it.cantidad), fmt$(it.precio), it.desc?fmtN(it.desc,1)+"%":"—", fmt$(n0(it.cantidad)*n0(it.precio)*(1-n0(it.desc)/100))]
+    : [i+1, it.descripcion, it.presentacion, it.rendimiento||"—", fmtQ(it.cantidad), ...(rec?[(()=>{ const x=rec.items?.find(r=>r.i===i); return x?fmtN(x.recibida)+(x.novedad?" · "+x.novedad:""):"—"; })()]:[])]);
   d.autoTable({ startY:y, head, body, margin:{left:40,right:40,bottom:60}, theme:"plain",
     styles:{ font:FT("OpenSans"), fontSize:8.8, cellPadding:5, textColor:C_INK, lineColor:[226,226,236], lineWidth:{bottom:0.6} },
     headStyles:{ font:FT("Montserrat"), fillColor:C_NAVY, textColor:[255,255,255], fontStyle:"bold", fontSize:8 },

@@ -24,7 +24,7 @@ function bloqueRecepcion(d){
   return `<section class="card"><div class="card-h"><h2>Recepción de mercancía</h2><span class="pill p-warn spacer"><i></i>Pendiente de firma</span></div><div class="card-b stack">
     <p class="hint" style="margin:0">Quien recibe revisa las cantidades, escribe sus datos y firma en el recuadro con el dedo o el mouse.</p>
     <div class="tablewrap"><table class="items"><thead><tr><th>Producto</th><th class="r">Despachado</th><th class="r">Recibido</th><th>Novedad</th></tr></thead><tbody>
-      ${d.items.map((it,i)=>`<tr><td>${esc(it.descripcion)} · ${esc(it.presentacion)}</td><td class="r num">${fmtN(it.cantidad)}</td>
+      ${d.items.map((it,i)=>`<tr><td>${esc(it.descripcion)} · ${esc(it.presentacion)}</td><td class="r num">${fmtQ(it.cantidad)}</td>
         <td class="r"><input class="w-qty" type="number" min="0" id="rc-q-${i}" data-rcq="${i}" value="${esc(R.items[i]?.recibida??it.cantidad)}"></td>
         <td><input type="text" id="rc-n-${i}" data-rcn="${i}" value="${esc(R.items[i]?.novedad||"")}" placeholder="Averiado, faltante…"></td></tr>`).join("")}</tbody></table></div>
     <div class="g4">

@@ -4,6 +4,7 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const n0 = v => Number(v) || 0;
 const fmt$ = v => "$ " + new Intl.NumberFormat("es-CO",{maximumFractionDigits:0}).format(Math.round(n0(v)));
 const fmtN = (v,d=0) => new Intl.NumberFormat("es-CO",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n0(v));
+const fmtQ = v => fmtN(v, Number.isInteger(n0(v)) ? 0 : 2);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hoy = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const fecha = iso => { if(!iso) return "—"; const p=String(iso).slice(0,10).split("-"); return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:iso; };
