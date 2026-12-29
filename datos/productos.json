@@ -1,0 +1,3036 @@
+[
+ {
+  "id": "gomoblock-funda-3-kg",
+  "activo": true,
+  "categoria": "GOMOBLOCK",
+  "costo": 14500,
+  "costoLista": 14500,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 14500,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 20714
+   }
+  ],
+  "orden": 10,
+  "precio": 20714,
+  "precioAnterior": null,
+  "precioLista": 20714,
+  "presentacion": "Funda 3 kg",
+  "rendimiento": 3
+ },
+ {
+  "id": "gomoblock-funda-5-kg",
+  "activo": true,
+  "categoria": "GOMOBLOCK",
+  "costo": 23683,
+  "costoLista": 23683,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 23683,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 33833
+   }
+  ],
+  "orden": 20,
+  "precio": 33833,
+  "precioAnterior": null,
+  "precioLista": 33833,
+  "presentacion": "Funda 5 kg",
+  "rendimiento": 5
+ },
+ {
+  "id": "gomoblock-balde",
+  "activo": true,
+  "categoria": "GOMOBLOCK",
+  "costo": 105962,
+  "costoLista": 105962,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 105962,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 151374
+   }
+  ],
+  "orden": 30,
+  "precio": 151374,
+  "precioAnterior": null,
+  "precioLista": 151374,
+  "presentacion": "Balde",
+  "rendimiento": 25
+ },
+ {
+  "id": "estuco-interior-galon",
+  "activo": true,
+  "categoria": "ESTUCO INTERIOR",
+  "costo": 12466,
+  "costoLista": 12466,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 12466,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 17808
+   }
+  ],
+  "orden": 40,
+  "precio": 17808,
+  "precioAnterior": null,
+  "precioLista": 17808,
+  "presentacion": "Galón",
+  "rendimiento": 2
+ },
+ {
+  "id": "estuco-interior-medio-cunete",
+  "activo": true,
+  "categoria": "ESTUCO INTERIOR",
+  "costo": 28251,
+  "costoLista": 28251,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 28251,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 40359
+   }
+  ],
+  "orden": 50,
+  "precio": 40359,
+  "precioAnterior": null,
+  "precioLista": 40359,
+  "presentacion": "Medio cuñete",
+  "rendimiento": 6
+ },
+ {
+  "id": "estuco-interior-caja",
+  "activo": true,
+  "categoria": "ESTUCO INTERIOR",
+  "costo": 28203,
+  "costoLista": 28203,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 28203,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 40290
+   }
+  ],
+  "orden": 60,
+  "precio": 40290,
+  "precioAnterior": null,
+  "precioLista": 40290,
+  "presentacion": "Caja",
+  "rendimiento": 8
+ },
+ {
+  "id": "estuco-interior-cunete",
+  "activo": true,
+  "categoria": "ESTUCO INTERIOR",
+  "costo": 51495,
+  "costoLista": 51495,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 51495,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 73565
+   }
+  ],
+  "orden": 70,
+  "precio": 73565,
+  "precioAnterior": null,
+  "precioLista": 73565,
+  "presentacion": "Cuñete",
+  "rendimiento": 12
+ },
+ {
+  "id": "estuco-exterior-galon",
+  "activo": true,
+  "categoria": "ESTUCO EXTERIOR",
+  "costo": 14056,
+  "costoLista": 14056,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 14056,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 20079
+   }
+  ],
+  "orden": 80,
+  "precio": 20079,
+  "precioAnterior": null,
+  "precioLista": 20079,
+  "presentacion": "Galón",
+  "rendimiento": 2
+ },
+ {
+  "id": "estuco-exterior-medio-cunete",
+  "activo": true,
+  "categoria": "ESTUCO EXTERIOR",
+  "costo": 35734,
+  "costoLista": 35734,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 35734,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 51048
+   }
+  ],
+  "orden": 90,
+  "precio": 51048,
+  "precioAnterior": null,
+  "precioLista": 51048,
+  "presentacion": "Medio cuñete",
+  "rendimiento": 6
+ },
+ {
+  "id": "estuco-exterior-caja",
+  "activo": true,
+  "categoria": "ESTUCO EXTERIOR",
+  "costo": 34245,
+  "costoLista": 34245,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 34245,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 48921
+   }
+  ],
+  "orden": 100,
+  "precio": 48921,
+  "precioAnterior": null,
+  "precioLista": 48921,
+  "presentacion": "Caja",
+  "rendimiento": 8
+ },
+ {
+  "id": "estuco-exterior-cunete",
+  "activo": true,
+  "categoria": "ESTUCO EXTERIOR",
+  "costo": 61412,
+  "costoLista": 61412,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 61412,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 87731
+   }
+  ],
+  "orden": 110,
+  "precio": 87731,
+  "precioAnterior": null,
+  "precioLista": 87731,
+  "presentacion": "Cuñete",
+  "rendimiento": 12
+ },
+ {
+  "id": "gmlatex-cuarto",
+  "activo": true,
+  "categoria": "GMLATEX",
+  "costo": 13333,
+  "costoLista": 13333,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 13333,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 19048
+   }
+  ],
+  "orden": 120,
+  "precio": 19048,
+  "precioAnterior": null,
+  "precioLista": 19048,
+  "presentacion": "Cuarto",
+  "rendimiento": 1
+ },
+ {
+  "id": "gmlatex-medio-galon",
+  "activo": true,
+  "categoria": "GMLATEX",
+  "costo": 22083,
+  "costoLista": 22083,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 22083,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 31548
+   }
+  ],
+  "orden": 130,
+  "precio": 31548,
+  "precioAnterior": null,
+  "precioLista": 31548,
+  "presentacion": "Medio galón",
+  "rendimiento": 2.5
+ },
+ {
+  "id": "gmlatex-galon",
+  "activo": true,
+  "categoria": "GMLATEX",
+  "costo": 35583,
+  "costoLista": 35583,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 35583,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 50833
+   }
+  ],
+  "orden": 140,
+  "precio": 50833,
+  "precioAnterior": null,
+  "precioLista": 50833,
+  "presentacion": "Galón",
+  "rendimiento": 4.5
+ },
+ {
+  "id": "gmlatex-cunete",
+  "activo": true,
+  "categoria": "GMLATEX",
+  "costo": 160833,
+  "costoLista": 160833,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 160833,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 229762
+   }
+  ],
+  "orden": 150,
+  "precio": 229762,
+  "precioAnterior": null,
+  "precioLista": 229762,
+  "presentacion": "Cuñete",
+  "rendimiento": 21
+ },
+ {
+  "id": "gmmortar-galon",
+  "activo": true,
+  "categoria": "GMMORTAR",
+  "costo": 44833,
+  "costoLista": 44833,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 44833,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 64048
+   }
+  ],
+  "orden": 160,
+  "precio": 64048,
+  "precioAnterior": null,
+  "precioLista": 64048,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "gmmortar-balde",
+  "activo": true,
+  "categoria": "GMMORTAR",
+  "costo": 132000,
+  "costoLista": 132000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 132000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 188571
+   }
+  ],
+  "orden": 170,
+  "precio": 188571,
+  "precioAnterior": null,
+  "precioLista": 188571,
+  "presentacion": "Balde",
+  "rendimiento": 12
+ },
+ {
+  "id": "gmmortar-caja",
+  "activo": true,
+  "categoria": "GMMORTAR",
+  "costo": 149333,
+  "costoLista": 149333,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 149333,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 213333
+   }
+  ],
+  "orden": 180,
+  "precio": 213333,
+  "precioAnterior": null,
+  "precioLista": 213333,
+  "presentacion": "Caja",
+  "rendimiento": 15
+ },
+ {
+  "id": "gmmortar-cunete",
+  "activo": true,
+  "categoria": "GMMORTAR",
+  "costo": 232000,
+  "costoLista": 232000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 232000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 331429
+   }
+  ],
+  "orden": 190,
+  "precio": 331429,
+  "precioAnterior": null,
+  "precioLista": 331429,
+  "presentacion": "Cuñete",
+  "rendimiento": 22
+ },
+ {
+  "id": "gm-acrylpur-balde",
+  "activo": true,
+  "categoria": "GM AcrylPUR",
+  "costo": 258612,
+  "costoLista": 258612,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 258612,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 369446
+   }
+  ],
+  "orden": 200,
+  "precio": 369446,
+  "precioAnterior": null,
+  "precioLista": 369446,
+  "presentacion": "Balde",
+  "rendimiento": 12
+ },
+ {
+  "id": "gm-acrylpur-cunete",
+  "activo": true,
+  "categoria": "GM AcrylPUR",
+  "costo": 603428,
+  "costoLista": 603428,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 603428,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 862040
+   }
+  ],
+  "orden": 210,
+  "precio": 862040,
+  "precioAnterior": null,
+  "precioLista": 862040,
+  "presentacion": "Cuñete",
+  "rendimiento": 27
+ },
+ {
+  "id": "shield-500-trp-galon",
+  "activo": true,
+  "categoria": "SHIELD 500 TRP",
+  "costo": 36930,
+  "costoLista": 36930,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 36930,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 61551
+   }
+  ],
+  "orden": 220,
+  "precio": 61551,
+  "precioAnterior": null,
+  "precioLista": 61551,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "shield-500-trp-balde",
+  "activo": true,
+  "categoria": "SHIELD 500 TRP",
+  "costo": 108291,
+  "costoLista": 108291,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 108291,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 180486
+   }
+  ],
+  "orden": 230,
+  "precio": 180486,
+  "precioAnterior": null,
+  "precioLista": 180486,
+  "presentacion": "Balde",
+  "rendimiento": 12
+ },
+ {
+  "id": "shield-500-trp-caja",
+  "activo": true,
+  "categoria": "SHIELD 500 TRP",
+  "costo": 119697,
+  "costoLista": 119697,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 119697,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 217632
+   }
+  ],
+  "orden": 240,
+  "precio": 217632,
+  "precioAnterior": null,
+  "precioLista": 217632,
+  "presentacion": "Caja",
+  "rendimiento": 15
+ },
+ {
+  "id": "shield-500-trp-cunete",
+  "activo": true,
+  "categoria": "SHIELD 500 TRP",
+  "costo": 195892,
+  "costoLista": 195892,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 195892,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 356167
+   }
+  ],
+  "orden": 250,
+  "precio": 356167,
+  "precioAnterior": null,
+  "precioLista": 356167,
+  "presentacion": "Cuñete",
+  "rendimiento": 23
+ },
+ {
+  "id": "epoxycoat-gmi-galon",
+  "activo": true,
+  "categoria": "EPOXYCOAT GMI",
+  "costo": 340000,
+  "costoLista": 340000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 340000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 566667
+   }
+  ],
+  "orden": 260,
+  "precio": 566667,
+  "precioAnterior": null,
+  "precioLista": 566667,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "epoxycoat-gmi-cunete-kit-28-kg",
+  "activo": true,
+  "categoria": "EPOXYCOAT GMI",
+  "costo": 1700000,
+  "costoLista": 1700000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 1700000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 3090909
+   }
+  ],
+  "orden": 270,
+  "precio": 3090909,
+  "precioAnterior": null,
+  "precioLista": 3090909,
+  "presentacion": "Cuñete [KIT 28 kg]",
+  "rendimiento": 17
+ },
+ {
+  "id": "clear-ep-galon",
+  "activo": true,
+  "categoria": "CLEAR EP",
+  "costo": 270000,
+  "costoLista": 270000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 270000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 450000
+   }
+  ],
+  "orden": 280,
+  "precio": 450000,
+  "precioAnterior": null,
+  "precioLista": 450000,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "clear-ep-cunete-kit-28-kg",
+  "activo": true,
+  "categoria": "CLEAR EP",
+  "costo": 1350000,
+  "costoLista": 1350000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 1350000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 2454545
+   }
+  ],
+  "orden": 290,
+  "precio": 2454545,
+  "precioAnterior": null,
+  "precioLista": 2454545,
+  "presentacion": "Cuñete [KIT 28 kg]",
+  "rendimiento": 17
+ },
+ {
+  "id": "primer-ep-galon",
+  "activo": true,
+  "categoria": "PRIMER EP",
+  "costo": 260000,
+  "costoLista": 260000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 260000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 433333
+   }
+  ],
+  "orden": 300,
+  "precio": 433333,
+  "precioAnterior": null,
+  "precioLista": 433333,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "primer-ep-cunete-kit-28-kg",
+  "activo": true,
+  "categoria": "PRIMER EP",
+  "costo": 1300000,
+  "costoLista": 1300000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 1300000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 2363636
+   }
+  ],
+  "orden": 310,
+  "precio": 2363636,
+  "precioAnterior": null,
+  "precioLista": 2363636,
+  "presentacion": "Cuñete [KIT 28 kg]",
+  "rendimiento": 17
+ },
+ {
+  "id": "gmi-top-ep-galon",
+  "activo": true,
+  "categoria": "GMI TOP EP",
+  "costo": 350000,
+  "costoLista": 350000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 350000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 583333
+   }
+  ],
+  "orden": 320,
+  "precio": 583333,
+  "precioAnterior": null,
+  "precioLista": 583333,
+  "presentacion": "Galón",
+  "rendimiento": 4
+ },
+ {
+  "id": "gmi-top-ep-cunete-kit-28-kg",
+  "activo": true,
+  "categoria": "GMI TOP EP",
+  "costo": 1750000,
+  "costoLista": 1750000,
+  "creado": "2026-11-13T00:00:00Z",
+  "historial": [
+   {
+    "costo": 1750000,
+    "fecha": "2026-11-13",
+    "nota": "Lista de precios GMI (PDF)",
+    "precio": 3181818
+   }
+  ],
+  "orden": 330,
+  "precio": 3181818,
+  "precioAnterior": null,
+  "precioLista": 3181818,
+  "presentacion": "Cuñete [KIT 28 kg]",
+  "rendimiento": 17
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-1-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 1",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 216540
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1010,
+  "precio": 216540,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 216540,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-1-medio-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 1",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 114008
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1020,
+  "precio": 114008,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 114008,
+  "presentacion": "½ cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-1-galon",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 1",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 45874
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1030,
+  "precio": 45874,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 45874,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": 4
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-1-1-4",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 1",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 16221
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1040,
+  "precio": 16221,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 16221,
+  "presentacion": "1/4",
+  "rendimiento": "",
+  "unidadesEmpaque": 16
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-2-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 2",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 157804
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1050,
+  "precio": 157804,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 157804,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-2-medio-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 2",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 92264
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1060,
+  "precio": 92264,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 92264,
+  "presentacion": "½ cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-2-galon",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 2",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 33865
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1070,
+  "precio": 33865,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 33865,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": 4
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-2-1-4",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 2",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 14078
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1080,
+  "precio": 14078,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 14078,
+  "presentacion": "1/4",
+  "rendimiento": "",
+  "unidadesEmpaque": 16
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-3-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 3",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 116668
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1090,
+  "precio": 116668,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 116668,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-3-medio-cunete",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 3",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 67420
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1100,
+  "precio": 67420,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 67420,
+  "presentacion": "½ cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-vinilo-tipo-3-galon",
+  "activo": true,
+  "categoria": "MONTLAC VINILO TIPO 3",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 25295
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1110,
+  "precio": 25295,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 25295,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": 4
+ },
+ {
+  "id": "montlac-montlac-fachada-cunete",
+  "activo": true,
+  "categoria": "MONTLAC FACHADA",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 295920
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1120,
+  "precio": 295920,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 295920,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-fachada-medio-cunete",
+  "activo": true,
+  "categoria": "MONTLAC FACHADA",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 154271
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1130,
+  "precio": 154271,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 154271,
+  "presentacion": "½ cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": 1
+ },
+ {
+  "id": "montlac-montlac-fachada-galon",
+  "activo": true,
+  "categoria": "MONTLAC FACHADA",
+  "costo": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": null,
+  "historial": [
+   {
+    "costo": 0,
+    "fecha": "2026-12-03",
+    "nota": "Lista Montlac pinturas base agua",
+    "precio": 70400
+   }
+  ],
+  "linea": "Pintura base agua",
+  "marca": "Montlac",
+  "orden": 1140,
+  "precio": 70400,
+  "precioAnterior": null,
+  "precioCredito": null,
+  "precioLista": 70400,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": 4
+ },
+ {
+  "id": "gomocol-gomolatex-cunetex",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLATEX",
+  "costo": 194650,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 245100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 245100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 229000
+   },
+   {
+    "costo": 0,
+    "credito": 245100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 229000
+   }
+  ],
+  "linea": "Aditivo impermeabilizante para mortero",
+  "marca": "GOMOCOL",
+  "orden": 2010,
+  "precio": 229000,
+  "precioAnterior": null,
+  "precioCredito": 245100,
+  "precioLista": 229000,
+  "presentacion": "Cuñetex",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolatex-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLATEX",
+  "costo": 39950,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 50300,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 50300,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 47000
+   },
+   {
+    "costo": 0,
+    "credito": 50300,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 47000
+   }
+  ],
+  "linea": "Aditivo impermeabilizante para mortero",
+  "marca": "GOMOCOL",
+  "orden": 2020,
+  "precio": 47000,
+  "precioAnterior": null,
+  "precioCredito": 50300,
+  "precioLista": 47000,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolatex-medio-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLATEX",
+  "costo": 25500,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 32100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 32100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 30000
+   },
+   {
+    "costo": 0,
+    "credito": 32100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 30000
+   }
+  ],
+  "linea": "Aditivo impermeabilizante para mortero",
+  "marca": "GOMOCOL",
+  "orden": 2030,
+  "precio": 30000,
+  "precioAnterior": null,
+  "precioCredito": 32100,
+  "precioLista": 30000,
+  "presentacion": "Medio galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolatex-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLATEX",
+  "costo": 14110,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 17800,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 17800,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 16600
+   },
+   {
+    "costo": 0,
+    "credito": 17800,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 16600
+   }
+  ],
+  "linea": "Aditivo impermeabilizante para mortero",
+  "marca": "GOMOCOL",
+  "orden": 2040,
+  "precio": 16600,
+  "precioAnterior": null,
+  "precioCredito": 17800,
+  "precioLista": 16600,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-cunetex",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC",
+  "costo": 198305,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 249700,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 249700,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 233300
+   },
+   {
+    "costo": 0,
+    "credito": 249700,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 233300
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2050,
+  "precio": 233300,
+  "precioAnterior": null,
+  "precioCredito": 249700,
+  "precioLista": 233300,
+  "presentacion": "Cuñetex",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC",
+  "costo": 42585,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 53700,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 53700,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 50100
+   },
+   {
+    "costo": 0,
+    "credito": 53700,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 50100
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2060,
+  "precio": 50100,
+  "precioAnterior": null,
+  "precioCredito": 53700,
+  "precioLista": 50100,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC",
+  "costo": 14025,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 17700,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 17700,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 16500
+   },
+   {
+    "costo": 0,
+    "credito": 17700,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 16500
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2070,
+  "precio": 16500,
+  "precioAnterior": null,
+  "precioCredito": 17700,
+  "precioLista": 16500,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-caucho-cunetex",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC CAUCHO",
+  "costo": 171105,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 215400,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 215400,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 201300
+   },
+   {
+    "costo": 0,
+    "credito": 215400,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 201300
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2080,
+  "precio": 201300,
+  "precioAnterior": null,
+  "precioCredito": 215400,
+  "precioLista": 201300,
+  "presentacion": "Cuñetex",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-caucho-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC CAUCHO",
+  "costo": 37145,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 46800,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 46800,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 43700
+   },
+   {
+    "costo": 0,
+    "credito": 46800,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 43700
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2090,
+  "precio": 43700,
+  "precioAnterior": null,
+  "precioCredito": 46800,
+  "precioLista": 43700,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomolastic-caucho-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOLASTIC CAUCHO",
+  "costo": 11815,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 14900,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 14900,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 13900
+   },
+   {
+    "costo": 0,
+    "credito": 14900,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 13900
+   }
+  ],
+  "linea": "Pintura impermeabilizante acrílica",
+  "marca": "GOMOCOL",
+  "orden": 2100,
+  "precio": 13900,
+  "precioAnterior": null,
+  "precioCredito": 14900,
+  "precioLista": 13900,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomortero-cunetex",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMORTERO",
+  "costo": 177480,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 223500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 223500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 208800
+   },
+   {
+    "costo": 0,
+    "credito": 223500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 208800
+   }
+  ],
+  "linea": "Impermeabilizante para piscinas, albercas, terrazas",
+  "marca": "GOMOCOL",
+  "orden": 2110,
+  "precio": 208800,
+  "precioAnterior": null,
+  "precioCredito": 223500,
+  "precioLista": 208800,
+  "presentacion": "Cuñetex",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomortero-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMORTERO",
+  "costo": 38080,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 48000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 48000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 44800
+   },
+   {
+    "costo": 0,
+    "credito": 48000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 44800
+   }
+  ],
+  "linea": "Impermeabilizante para piscinas, albercas, terrazas",
+  "marca": "GOMOCOL",
+  "orden": 2120,
+  "precio": 44800,
+  "precioAnterior": null,
+  "precioCredito": 48000,
+  "precioLista": 44800,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomortero-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMORTERO",
+  "costo": 14280,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 18000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 18000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 16800
+   },
+   {
+    "costo": 0,
+    "credito": 18000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 16800
+   }
+  ],
+  "linea": "Impermeabilizante para piscinas, albercas, terrazas",
+  "marca": "GOMOCOL",
+  "orden": 2130,
+  "precio": 16800,
+  "precioAnterior": null,
+  "precioCredito": 18000,
+  "precioLista": 16800,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomocryl-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOCRYL",
+  "costo": 10880,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 13700,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 13700,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 12800
+   },
+   {
+    "costo": 0,
+    "credito": 13700,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 12800
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2140,
+  "precio": 12800,
+  "precioAnterior": null,
+  "precioCredito": 13700,
+  "precioLista": 12800,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoflex-tapagoteras-1-4",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFLEX TAPAGOTERAS",
+  "costo": 16320,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 20600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 20600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 19200
+   },
+   {
+    "costo": 0,
+    "credito": 20600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 19200
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2150,
+  "precio": 19200,
+  "precioAnterior": null,
+  "precioCredito": 20600,
+  "precioLista": 19200,
+  "presentacion": "1/4",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoflex-tapagoteras-1-8",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFLEX TAPAGOTERAS",
+  "costo": 8585,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 10900,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 10900,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 10100
+   },
+   {
+    "costo": 0,
+    "credito": 10900,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 10100
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2160,
+  "precio": 10100,
+  "precioAnterior": null,
+  "precioCredito": 10900,
+  "precioLista": 10100,
+  "presentacion": "1/8",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoflex-tapagoteras-1-16",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFLEX TAPAGOTERAS",
+  "costo": 6375,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 8100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 8100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 7500
+   },
+   {
+    "costo": 0,
+    "credito": 8100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 7500
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2170,
+  "precio": 7500,
+  "precioAnterior": null,
+  "precioCredito": 8100,
+  "precioLista": 7500,
+  "presentacion": "1/16",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoflex-tapagoteras-1-32",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFLEX TAPAGOTERAS",
+  "costo": 5100,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 6500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 6500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 6000
+   },
+   {
+    "costo": 0,
+    "credito": 6500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 6000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2180,
+  "precio": 6000,
+  "precioAnterior": null,
+  "precioCredito": 6500,
+  "precioLista": 6000,
+  "presentacion": "1/32",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovinilo-blanco-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVINILO BLANCO",
+  "costo": 130390,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 164200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 164200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 153400
+   },
+   {
+    "costo": 0,
+    "credito": 164200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 153400
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2190,
+  "precio": 153400,
+  "precioAnterior": null,
+  "precioCredito": 164200,
+  "precioLista": 153400,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovinilo-blanco-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVINILO BLANCO",
+  "costo": 27200,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 34300,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 34300,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 32000
+   },
+   {
+    "costo": 0,
+    "credito": 34300,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 32000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2200,
+  "precio": 32000,
+  "precioAnterior": null,
+  "precioCredito": 34300,
+  "precioLista": 32000,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovinilo-crema-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVINILO CREMA",
+  "costo": 130390,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 164200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 164200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 153400
+   },
+   {
+    "costo": 0,
+    "credito": 164200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 153400
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2210,
+  "precio": 153400,
+  "precioAnterior": null,
+  "precioCredito": 164200,
+  "precioLista": 153400,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovinilo-crema-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVINILO CREMA",
+  "costo": 27200,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 34300,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 34300,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 32000
+   },
+   {
+    "costo": 0,
+    "credito": 34300,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 32000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2220,
+  "precio": 32000,
+  "precioAnterior": null,
+  "precioCredito": 34300,
+  "precioLista": 32000,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-tela-poliester-x-50-mtrs-rollo-x-50-mtrs",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "TELA POLIÉSTER X 50 MTRS",
+  "costo": 72250,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 91000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 91000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 85000
+   },
+   {
+    "costo": 0,
+    "credito": 91000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 85000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2230,
+  "precio": 85000,
+  "precioAnterior": null,
+  "precioCredito": 91000,
+  "precioLista": 85000,
+  "presentacion": "Rollo x 50 mtrs",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-caucho-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO CAUCHO",
+  "costo": 86955,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 109500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 109500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 102300
+   },
+   {
+    "costo": 0,
+    "credito": 109500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 102300
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2240,
+  "precio": 102300,
+  "precioAnterior": null,
+  "precioCredito": 109500,
+  "precioLista": 102300,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-caucho-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO CAUCHO",
+  "costo": 21335,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 26900,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 26900,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 25100
+   },
+   {
+    "costo": 0,
+    "credito": 26900,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 25100
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2250,
+  "precio": 25100,
+  "precioAnterior": null,
+  "precioCredito": 26900,
+  "precioLista": 25100,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-caucho-medio-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO CAUCHO",
+  "costo": 16745,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 21100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 21100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 19700
+   },
+   {
+    "costo": 0,
+    "credito": 21100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 19700
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2260,
+  "precio": 19700,
+  "precioAnterior": null,
+  "precioCredito": 21100,
+  "precioLista": 19700,
+  "presentacion": "Medio galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-caucho-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO CAUCHO",
+  "costo": 5610,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 7100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 7100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 6600
+   },
+   {
+    "costo": 0,
+    "credito": 7100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 6600
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2270,
+  "precio": 6600,
+  "precioAnterior": null,
+  "precioCredito": 7100,
+  "precioLista": 6600,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-normal-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO NORMAL",
+  "costo": 108630,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 136800,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 136800,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 127800
+   },
+   {
+    "costo": 0,
+    "credito": 136800,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 127800
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2280,
+  "precio": 127800,
+  "precioAnterior": null,
+  "precioCredito": 136800,
+  "precioLista": 127800,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomotecho-normal-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOTECHO NORMAL",
+  "costo": 22185,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 28000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 28000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 26100
+   },
+   {
+    "costo": 0,
+    "credito": 28000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 26100
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2290,
+  "precio": 26100,
+  "precioAnterior": null,
+  "precioCredito": 28000,
+  "precioLista": 26100,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomofibra-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFIBRA",
+  "costo": 162945,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 205200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 205200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 191700
+   },
+   {
+    "costo": 0,
+    "credito": 205200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 191700
+   }
+  ],
+  "linea": "Cemento marino",
+  "marca": "GOMOCOL",
+  "orden": 2300,
+  "precio": 191700,
+  "precioAnterior": null,
+  "precioCredito": 205200,
+  "precioLista": 191700,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomofibra-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFIBRA",
+  "costo": 33490,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 42200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 42200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 39400
+   },
+   {
+    "costo": 0,
+    "credito": 42200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 39400
+   }
+  ],
+  "linea": "Cemento marino",
+  "marca": "GOMOCOL",
+  "orden": 2310,
+  "precio": 39400,
+  "precioAnterior": null,
+  "precioCredito": 42200,
+  "precioLista": 39400,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomofibra-1-4-1-kilo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOFIBRA",
+  "costo": 13600,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 17200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 17200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 16000
+   },
+   {
+    "costo": 0,
+    "credito": 17200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 16000
+   }
+  ],
+  "linea": "Cemento marino",
+  "marca": "GOMOCOL",
+  "orden": 2320,
+  "precio": 16000,
+  "precioAnterior": null,
+  "precioCredito": 17200,
+  "precioLista": 16000,
+  "presentacion": "1/4 - 1 kilo",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovareta-cunete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVARETA",
+  "costo": 153000,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 192600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 192600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 180000
+   },
+   {
+    "costo": 0,
+    "credito": 192600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 180000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2330,
+  "precio": 180000,
+  "precioAnterior": null,
+  "precioCredito": 192600,
+  "precioLista": 180000,
+  "presentacion": "Cuñete",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomovareta-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOVARETA",
+  "costo": 33575,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 42300,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 42300,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 39500
+   },
+   {
+    "costo": 0,
+    "credito": 42300,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 39500
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2340,
+  "precio": 39500,
+  "precioAnterior": null,
+  "precioCredito": 42300,
+  "precioLista": 39500,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoplast-tapagoteras-galon",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOPLAST TAPAGOTERAS",
+  "costo": 54825,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 69100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 69100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 64500
+   },
+   {
+    "costo": 0,
+    "credito": 69100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 64500
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2350,
+  "precio": 64500,
+  "precioAnterior": null,
+  "precioCredito": 69100,
+  "precioLista": 64500,
+  "presentacion": "Galón",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoplast-tapagoteras-1-4",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOPLAST TAPAGOTERAS",
+  "costo": 16320,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 20600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 20600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 19200
+   },
+   {
+    "costo": 0,
+    "credito": 20600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 19200
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2360,
+  "precio": 19200,
+  "precioAnterior": null,
+  "precioCredito": 20600,
+  "precioLista": 19200,
+  "presentacion": "1/4",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoplast-tapagoteras-1-8",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOPLAST TAPAGOTERAS",
+  "costo": 8585,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 10900,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 10900,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 10100
+   },
+   {
+    "costo": 0,
+    "credito": 10900,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 10100
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2370,
+  "precio": 10100,
+  "precioAnterior": null,
+  "precioCredito": 10900,
+  "precioLista": 10100,
+  "presentacion": "1/8",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoplast-tapagoteras-1-16",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOPLAST TAPAGOTERAS",
+  "costo": 6375,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 8100,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 8100,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 7500
+   },
+   {
+    "costo": 0,
+    "credito": 8100,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 7500
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2380,
+  "precio": 7500,
+  "precioAnterior": null,
+  "precioCredito": 8100,
+  "precioLista": 7500,
+  "presentacion": "1/16",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-gomoplast-tapagoteras-1-32",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "GOMOPLAST TAPAGOTERAS",
+  "costo": 5100,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 6500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 6500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 6000
+   },
+   {
+    "costo": 0,
+    "credito": 6500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 6000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2390,
+  "precio": 6000,
+  "precioAnterior": null,
+  "precioCredito": 6500,
+  "precioLista": 6000,
+  "presentacion": "1/32",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-metalex-2-5-mm-soplete-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 212500,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 267500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 267500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 250000
+   },
+   {
+    "costo": 0,
+    "credito": 267500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 250000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2400,
+  "precio": 250000,
+  "precioAnterior": null,
+  "precioCredito": 267500,
+  "precioLista": 250000,
+  "presentacion": "Manto Metalex 2,5 mm (soplete aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-metalex-2-0-mm-soplete-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 187000,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 235400,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 235400,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 220000
+   },
+   {
+    "costo": 0,
+    "credito": 235400,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 220000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2410,
+  "precio": 220000,
+  "precioAnterior": null,
+  "precioCredito": 235400,
+  "precioLista": 220000,
+  "presentacion": "Manto Metalex 2,0 mm (soplete aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-practik-2-0-mm-soplete-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 161500,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 203300,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 203300,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 190000
+   },
+   {
+    "costo": 0,
+    "credito": 203300,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 190000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2420,
+  "precio": 190000,
+  "precioAnterior": null,
+  "precioCredito": 203300,
+  "precioLista": 190000,
+  "presentacion": "Manto Practik 2,0 mm (soplete aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-negro-2-2-mm-soplete",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 140250,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 176600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 176600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 165000
+   },
+   {
+    "costo": 0,
+    "credito": 176600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 165000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2430,
+  "precio": 165000,
+  "precioAnterior": null,
+  "precioCredito": 176600,
+  "precioLista": 165000,
+  "presentacion": "Manto negro 2,2 mm (soplete)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-sin-llama-adhesivo",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 153000,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 192600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 192600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 180000
+   },
+   {
+    "costo": 0,
+    "credito": 192600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 180000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2440,
+  "precio": 180000,
+  "precioAnterior": null,
+  "precioCredito": 192600,
+  "precioLista": 180000,
+  "presentacion": "Manto sin llama (adhesivo)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-gomo-adhesivo-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 170000,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 214000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 214000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 200000
+   },
+   {
+    "costo": 0,
+    "credito": 214000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 200000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2450,
+  "precio": 200000,
+  "precioAnterior": null,
+  "precioCredito": 214000,
+  "precioLista": 200000,
+  "presentacion": "Manto Gomo adhesivo (aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-manto-real-adhesivo-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 201450,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 253600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 253600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 237000
+   },
+   {
+    "costo": 0,
+    "credito": 253600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 237000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2460,
+  "precio": 237000,
+  "precioAnterior": null,
+  "precioCredito": 253600,
+  "precioLista": 237000,
+  "presentacion": "Manto Real adhesivo (aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-alumband-adhesivo-1x10-mtr-aluminio",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 199750,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 251500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 251500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 235000
+   },
+   {
+    "costo": 0,
+    "credito": 251500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 235000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2470,
+  "precio": 235000,
+  "precioAnterior": null,
+  "precioCredito": 251500,
+  "precioLista": 235000,
+  "presentacion": "Alumband adhesivo 1×10 mtr (aluminio)",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-durafel",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 199750,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 251500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 251500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 235000
+   },
+   {
+    "costo": 0,
+    "credito": 251500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 235000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2480,
+  "precio": 235000,
+  "precioAnterior": null,
+  "precioCredito": 251500,
+  "precioLista": 235000,
+  "presentacion": "Durafel",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-rollo-x-20-cm",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 54400,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 68500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 68500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 64000
+   },
+   {
+    "costo": 0,
+    "credito": 68500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 64000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2490,
+  "precio": 64000,
+  "precioAnterior": null,
+  "precioCredito": 68500,
+  "precioLista": 64000,
+  "presentacion": "Rollo x 20 cm",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-mantos-asfalticos-rollo-x-10-cm",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "MANTOS ASFÁLTICOS",
+  "costo": 35700,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 45000,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 45000,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 42000
+   },
+   {
+    "costo": 0,
+    "credito": 45000,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 42000
+   }
+  ],
+  "linea": "Rollos · mantos asfálticos",
+  "marca": "GOMOCOL",
+  "orden": 2500,
+  "precio": 42000,
+  "precioAnterior": null,
+  "precioCredito": 45000,
+  "precioLista": 42000,
+  "presentacion": "Rollo x 10 cm",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-brea-solida-brea-x-45-kg",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "BREA SÓLIDA",
+  "costo": 244800,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 308200,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 308200,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 288000
+   },
+   {
+    "costo": 0,
+    "credito": 308200,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 288000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2510,
+  "precio": 288000,
+  "precioAnterior": null,
+  "precioCredito": 308200,
+  "precioLista": 288000,
+  "presentacion": "Brea x 45 kg",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-brea-solida-brea-x-1-kg",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "BREA SÓLIDA",
+  "costo": 6800,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 8600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 8600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 8000
+   },
+   {
+    "costo": 0,
+    "credito": 8600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 8000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2520,
+  "precio": 8000,
+  "precioAnterior": null,
+  "precioCredito": 8600,
+  "precioLista": 8000,
+  "presentacion": "Brea x 1 kg",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-brochas-de-4in-brocha-de-4in",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "BROCHAS DE 4\"",
+  "costo": 6800,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 8600,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 8600,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 8000
+   },
+   {
+    "costo": 0,
+    "credito": 8600,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 8000
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2530,
+  "precio": 8000,
+  "precioAnterior": null,
+  "precioCredito": 8600,
+  "precioLista": 8000,
+  "presentacion": "Brocha de 4\"",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ },
+ {
+  "id": "gomocol-polisombra-polisombra-al-80pct",
+  "activo": true,
+  "actualizado": "2026-12-03T12:00:00Z",
+  "categoria": "POLISOMBRA",
+  "costo": 398310,
+  "costoAnterior": 0,
+  "creado": "2026-12-03T00:00:00Z",
+  "creditoLista": 501500,
+  "historial": [
+   {
+    "costo": 0,
+    "credito": 501500,
+    "fecha": "2026-12-03",
+    "nota": "Lista de precios GOMOCOL 2026",
+    "precio": 468600
+   },
+   {
+    "costo": 0,
+    "credito": 501500,
+    "fecha": "2026-12-03",
+    "nota": "Costo de compra: precio ferretero −15 %",
+    "precio": 468600
+   }
+  ],
+  "linea": "",
+  "marca": "GOMOCOL",
+  "orden": 2540,
+  "precio": 468600,
+  "precioAnterior": null,
+  "precioCredito": 501500,
+  "precioLista": 468600,
+  "presentacion": "Polisombra al 80%",
+  "rendimiento": "",
+  "unidadesEmpaque": null
+ }
+]

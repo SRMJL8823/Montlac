@@ -1,0 +1,27 @@
+[
+ {
+  "id": "general",
+  "actividad": "Industrias químicas",
+  "ciudad": "",
+  "credCupoTope": 0,
+  "credPctCapitalTrabajo": 20,
+  "credPctIngresosMes": 30,
+  "credPctPatrimonio": 10,
+  "credVigenciaCamara": 30,
+  "direccion": "",
+  "email": "Info@montlac.com",
+  "empresa": "Montlac Cap",
+  "iva": 19,
+  "marca": "GMI",
+  "nit": "901992856-1",
+  "notaEpoxicos": "Nuestros sistemas epóxicos se ofertan según el día de la oferta y la TRM.",
+  "proveedorContacto": "",
+  "proveedorEmail": "info@montlac.com",
+  "proveedorNit": "",
+  "proveedorNombre": "GMI",
+  "proveedorTelefono": "+57 312 555 82 08",
+  "telefono": "",
+  "terminos": "Precios en pesos colombianos antes de IVA. Sujetos a disponibilidad de inventario.",
+  "validezDias": 15
+ }
+]
