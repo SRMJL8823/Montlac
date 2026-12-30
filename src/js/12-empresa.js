@@ -14,7 +14,8 @@ function vistaEmpresa(){
     <label class="f"><span>Nota para sistemas epóxicos</span><textarea id="cf-nota" data-cf="notaEpoxicos">${esc(c.notaEpoxicos)}</textarea></label>
     <div class="row"><button class="btn btn-primary" id="cf-guardar">Guardar datos</button></div>
   </div></section>
-  ${seccionCorreoOfertas()}`;
+  ${seccionCorreoOfertas()}
+  ${seccionRespaldos()}`;
 }
 function seccionCorreoOfertas(){
   const c=S.config.email||"info@montlac.com", g=S.gmailEstado;
@@ -35,6 +36,7 @@ function seccionCorreoOfertas(){
     </div></section>`;
 }
 CABLES.empresa = () => {
+  cablearRespaldos();
   const gc=$("#gm-check"); if(gc) gc.onclick = async () => {
     try{ const r=await S.mcp.listTools(); const g=(r?.servers||[]).find(x=>/gmail/i.test(x.server));
       S.gmailEstado = !g ? "no" : g.authStatus==="needs_reauth" ? "reauth" : "ok";

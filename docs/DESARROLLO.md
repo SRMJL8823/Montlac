@@ -99,6 +99,7 @@ Es JavaScript sin framework ni paso de compilación. Hay un estado global `S`, u
 | 24 | Correo por Gmail (HTML de la oferta y adjuntos) |
 | 25 | Atención y CRM: prospectos, conversaciones, respuestas con Claude y cotización desde el chat |
 | 26 | Instructivo para el equipo y recuperación del estado al republicar (`claude.hot`) |
+| 27 | Copias de seguridad: descarga un JSON (`formato: plataforma-montlac-respaldo`) y lo restaura sin borrar nada |
 
 Los nombres de los módulos salen de los comentarios de sección del código. Algunos se repiten o son genéricos, como 15-vista y 16-logica, que pertenecen a crédito.
 
